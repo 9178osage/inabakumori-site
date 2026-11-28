@@ -15,7 +15,7 @@
 🇺🇸 **English** | 🇨🇳 [中文](#readme-zh) | 🇯🇵 [日本語](#readme-ja)
 
 > An unofficial fan site made out of a love for **稲葉曇 / Inabakumori**.  
-> Browse songs and their sources, collected X posts, NKNK illustrations, and creator links, with a message wall and account features.
+> Browse songs and their sources, collected X posts, NKNK illustrations and 4-panel comics, and creator links, with a message wall and account features.
 
 🌐 **Live site:** [osagechan.top](https://osagechan.top/)
 
@@ -72,9 +72,10 @@ The project is still evolving. It is not meant to be authoritative or exhaustive
 - Browse YouTube, pixiv, and CAMPFIRE work updates on the first archive page and filter by creator
 - Collection is incomplete and is not a live X feed; work-source checks run daily, while YouTube view counts refresh weekly
 
-### 🖼️ Gallery & Little Calendar
+### 🖼️ Gallery, Comics & Little Calendar
 
 - Browse NKNK illustrations in a scrolling gallery, open larger images, and pinch to zoom on mobile
+- From the homepage NKNK heading, open the 4-panel comics page, jump by number, and view larger images; the English interface shows the English editions
 - The “Secret little calendar” counts days since the latest collected Inabakumori YouTube song, using Japan time
 
 ### 🌐 Languages
@@ -133,7 +134,7 @@ Authentication is powered by **SuperTokens**:
 - Message-length limits
 - Rate limiting
 - Basic spam, link, and contact-information filtering
-- Automatic expiration for guest posts
+- Guest posts expire after six months; posts from signed-in users are kept
 
 ---
 
@@ -168,37 +169,42 @@ inabakumori-site/
 ├── index.html              # Frontend entry (keep at repo root)
 ├── updates.html / updates.css # Post archive template and styles
 ├── calendar.html / calendar.css
+├── nknk-comics.html / nknk-comics.css # NKNK 4-panel comics page
 ├── archive.css             # Song archive styles; HTML is generated in dist/
 ├── style.css / script.js
 ├── site.webmanifest
 ├── robots.txt / sitemap.xml / 404.html
-├── package.json / README.md / SECURITY.md
+├── package.json / README.md / SECURITY.md / AGENTS.md
 │
 ├── js/                     # Frontend modules
 ├── data/                   # Validated publication data
 │   ├── creator-updates.json
+│   ├── nknk-comics.json
 │   ├── song-archive.json / song-redirects.json
 │   ├── x-translations/     # Reviewed post summaries
 │   └── x-posts/            # Manifest + complete collected post shards
 ├── images/
 │   ├── hero/               # Original desktop hero art (source)
 │   ├── hero-mobile/        # Original mobile hero art (source)
+│   ├── nknk-comics-en/     # English editions of the 4-panel comics
 │   ├── optimized/          # WebP used by production build / Pages
 │   ├── icons/
 │   └── memes/
 ├── fonts/
 │
 ├── docs/                   # Start with docs/README.md (not published)
-│   ├── MAINTAINER.md       # Release, verification and copy rules
+│   ├── MAINTAINER.md       # Release and verification rules
 │   ├── CHANGELOG.md
-│   ├── SECURITY.md / OPTIMIZATION.md / AI_HANDOFF.md
+│   ├── SECURITY.md / OPTIMIZATION.md / AI_HANDOFF.md / VERCEL.md
 │   └── history/            # Archived audit / review reports
 ├── backend/                # Backend service root
 ├── tools/                  # Commands: tools/README.md; regressions: tests/
-├── .github/workflows/      # CI + Pages publish from dist/
+├── .github/workflows/      # CI, Pages publish, GitLab mirror, scheduled refreshes
+├── 网站海报/                # Offline poster source (not published)
 │
 ├── dist/                   # Generated public build (ignored)
 ├── artifacts/              # Local reports, logs, scans, checks (ignored)
+├── inabakumori-assets-src/ # Local NKNK originals (ignored)
 └── .local-notes/           # Private maintenance notes (ignored)
 ```
 
@@ -339,6 +345,7 @@ Other useful commands:
 | `npm run check:changelog` | Verify deployment records and push coverage against GitHub Actions online |
 | `npm run check:links` | Check all recorded external song links |
 | `npm run optimize:images` | Generate optimized WebP hero assets |
+| `npm run generate:nknk` | Rebuild NKNK gallery WebP and data from local source images |
 
 Check site links:
 
@@ -356,11 +363,11 @@ npm run check:links:strict
 
 ## ☁️ Deployment
 
-The frontend is deployed to **GitHub Pages** by `.github/workflows/pages.yml`. The workflow builds the public directory, runs the release checks, and deploys only `dist/`.
+The frontend is deployed to **GitHub Pages** by `.github/workflows/pages.yml`. The workflow builds the public directory, runs the release checks, and deploys only `dist/`. `.github/workflows/mirror.yml` also mirrors branches and tags to GitLab.
 
 The repository root contains source files, test tools, backend code, and documentation. It must not be used as the Pages artifact.
 
-After pushing to `main`, confirm both **Verify website** and **Publish public site** succeeded for the exact commit, then check the live pages. Verify the separate Vercel deployment and `/healthz` version too. README and maintenance documents stay in GitHub and are not included in the public build.
+After pushing to `main`, confirm **Verify website**, **Publish public site**, and **Mirror to GitLab** succeeded for the exact commit, then check the live pages. Verify the separate Vercel deployment and `/healthz` version too. The daily creator-update refresh and the weekly YouTube view-count refresh dispatch those three workflows against the `main` branch. README and maintenance documents stay in GitHub and are not included in the public build.
 
 Because the account system and message wall are dynamic, they also require a separately hosted Node.js backend configured with:
 
@@ -436,7 +443,7 @@ I like Inabakumori, so I made a “Weather Observation Station” — a nod to t
 🇺🇸 [English](#readme-en) | 🇨🇳 **中文** | 🇯🇵 [日本語](#readme-ja)
 
 > 一个因为喜欢 **稲葉曇 / Inabakumori** 而做出来的非官方粉丝网站。  
-> 整理歌曲及来源、已收录的 X 帖子、NKNK 插画与创作者链接，也提供留言墙与账号功能。
+> 整理歌曲及来源、已收录的 X 帖子、NKNK 插画与四格漫画、创作者链接，也提供留言墙与账号功能。
 
 🌐 **在线访问：** [osagechan.top](https://osagechan.top/)
 
@@ -480,9 +487,10 @@ I like Inabakumori, so I made a “Weather Observation Station” — a nod to t
 - 档案第一页保留 YouTube、pixiv、CAMPFIRE 作品动态，可按创作者筛选
 - 收录尚不完整，也不是 X 实时动态；作品来源每天核对，YouTube 播放量每周刷新
 
-### 🖼️ 插画画廊与小日历
+### 🖼️ 插画画廊、四格漫画与小日历
 
 - NKNK 插画滚动画廊支持打开大图，手机可双指缩放
+- 从首页 NKNK 标题进入四格漫画页，可按编号跳转或打开大图；英文界面显示英文版
 - 「神秘小日历」按日本时间显示距最新收录的稲葉曇 YouTube 歌曲发布已过多少天
 
 ### 🌐 多语言
@@ -576,37 +584,42 @@ inabakumori-site/
 ├── index.html              # Frontend entry (keep at repo root)
 ├── updates.html / updates.css # Post archive template and styles
 ├── calendar.html / calendar.css
+├── nknk-comics.html / nknk-comics.css # NKNK 4-panel comics page
 ├── archive.css             # Song archive styles; HTML is generated in dist/
 ├── style.css / script.js
 ├── site.webmanifest
 ├── robots.txt / sitemap.xml / 404.html
-├── package.json / README.md / SECURITY.md
+├── package.json / README.md / SECURITY.md / AGENTS.md
 │
 ├── js/                     # Frontend modules
 ├── data/                   # Validated publication data
 │   ├── creator-updates.json
+│   ├── nknk-comics.json
 │   ├── song-archive.json / song-redirects.json
 │   ├── x-translations/     # Reviewed post summaries
 │   └── x-posts/            # Manifest + complete collected post shards
 ├── images/
 │   ├── hero/               # Original desktop hero art (source)
 │   ├── hero-mobile/        # Original mobile hero art (source)
+│   ├── nknk-comics-en/     # English editions of the 4-panel comics
 │   ├── optimized/          # WebP used by production build / Pages
 │   ├── icons/
 │   └── memes/
 ├── fonts/
 │
 ├── docs/                   # Start with docs/README.md (not published)
-│   ├── MAINTAINER.md       # Release, verification and copy rules
+│   ├── MAINTAINER.md       # Release and verification rules
 │   ├── CHANGELOG.md
-│   ├── SECURITY.md / OPTIMIZATION.md / AI_HANDOFF.md
+│   ├── SECURITY.md / OPTIMIZATION.md / AI_HANDOFF.md / VERCEL.md
 │   └── history/            # Archived audit / review reports
 ├── backend/                # Backend service root
 ├── tools/                  # Commands: tools/README.md; regressions: tests/
-├── .github/workflows/      # CI + Pages publish from dist/
+├── .github/workflows/      # CI, Pages publish, GitLab mirror, scheduled refreshes
+├── 网站海报/                # Offline poster source (not published)
 │
 ├── dist/                   # Generated public build (ignored)
 ├── artifacts/              # Local reports, logs, scans, checks (ignored)
+├── inabakumori-assets-src/ # Local NKNK originals (ignored)
 └── .local-notes/           # Private maintenance notes (ignored)
 ```
 
@@ -746,6 +759,7 @@ npm run preview
 | `npm run check:changelog` | 联网核对 GitHub Actions 上线记录及推送覆盖范围 |
 | `npm run check:links` | 检查歌曲资料中的外部链接 |
 | `npm run optimize:images` | 生成优化后的 WebP 背景资源 |
+| `npm run generate:nknk` | 从本机原图重建画廊 WebP 与数据 |
 
 检查已记录的外部歌曲链接：
 
@@ -763,11 +777,11 @@ npm run check:links:strict
 
 ## ☁️ 部署说明
 
-前端由 `.github/workflows/pages.yml` 自动构建并部署到 **GitHub Pages**。工作流会运行发布前检查，只把 `dist/` 作为公开构建产物。
+前端由 `.github/workflows/pages.yml` 自动构建并部署到 **GitHub Pages**。工作流会运行发布前检查，只把 `dist/` 作为公开构建产物。`.github/workflows/mirror.yml` 会把分支和标签同步到 GitLab。
 
 仓库根目录包含源代码、测试工具、后端和文档，不能直接作为 Pages 静态目录。
 
-推送 `main` 后，须确认同一提交的 **Verify website** 与 **Publish public site** 均成功，再核对线上页面；另行确认 Vercel 部署及 `/healthz` 版本。README 和维护文档保存在 GitHub，不包含在网站公开产物中。
+推送 `main` 后，须确认同一提交的 **Verify website**、**Publish public site** 与 **Mirror to GitLab** 均成功，再核对线上页面；另行确认 Vercel 部署及 `/healthz` 版本。每日作品动态刷新和每周 YouTube 播放量刷新会针对 `main` 分支派发这三条流程。README 和维护文档保存在 GitHub，不包含在网站公开产物中。
 
 账号系统和留言墙属于动态功能，因此还需要单独部署 Node.js 后端，并配置：
 
@@ -810,7 +824,7 @@ npm run check:links:strict
 
 ---
 
-## 🤝 Feedback / Contributions
+## 🤝 反馈 / 贡献
 
 如果你发现以下问题，或者有新的想法，欢迎提交 **Issue** 或提出建议：
 
@@ -841,7 +855,7 @@ npm run check:links:strict
 🇺🇸 [English](#readme-en) | 🇨🇳 [中文](#readme-zh) | 🇯🇵 **日本語**
 
 > **稲葉曇 / Inabakumori** が好きで作った、非公式のファンサイトです。  
-> 楽曲と出典、収集済みの X 投稿、NKNK のイラスト、関連リンクをまとめ、メッセージウォールやアカウント機能も用意しています。
+> 楽曲と出典、収集済みの X 投稿、NKNK のイラストや4コマ漫画、関連リンクをまとめ、メッセージウォールやアカウント機能も用意しています。
 
 🌐 **サイトを見る：** [osagechan.top](https://osagechan.top/)
 
@@ -885,9 +899,10 @@ npm run check:links:strict
 - アーカイブの最初のページに YouTube・pixiv・CAMPFIRE の作品情報を掲載し、クリエイターで絞り込み
 - 収集は未完了で、X のリアルタイムフィードではありません。作品の出典は毎日、YouTube 再生回数は毎週確認
 
-### 🖼️ ギャラリー・小さなカレンダー
+### 🖼️ ギャラリー・4コマ漫画・小さなカレンダー
 
 - NKNK のイラストをスクロール式ギャラリーで閲覧し、大きな画像を開く（モバイルではピンチズームに対応）
+- ホームページの NKNK 見出しから4コマ漫画ページを開き、番号で移動したり大きな画像を表示できます。英語表示では英語版を使います
 - 「ひみつの小さなカレンダー」で、最新収集済みの稲葉曇の YouTube 楽曲公開からの日数を日本時間で表示
 
 ### 🌐 多言語対応
@@ -981,37 +996,42 @@ inabakumori-site/
 ├── index.html              # Frontend entry (keep at repo root)
 ├── updates.html / updates.css # Post archive template and styles
 ├── calendar.html / calendar.css
+├── nknk-comics.html / nknk-comics.css # NKNK 4-panel comics page
 ├── archive.css             # Song archive styles; HTML is generated in dist/
 ├── style.css / script.js
 ├── site.webmanifest
 ├── robots.txt / sitemap.xml / 404.html
-├── package.json / README.md / SECURITY.md
+├── package.json / README.md / SECURITY.md / AGENTS.md
 │
 ├── js/                     # Frontend modules
 ├── data/                   # Validated publication data
 │   ├── creator-updates.json
+│   ├── nknk-comics.json
 │   ├── song-archive.json / song-redirects.json
 │   ├── x-translations/     # Reviewed post summaries
 │   └── x-posts/            # Manifest + complete collected post shards
 ├── images/
 │   ├── hero/               # Original desktop hero art (source)
 │   ├── hero-mobile/        # Original mobile hero art (source)
+│   ├── nknk-comics-en/     # English editions of the 4-panel comics
 │   ├── optimized/          # WebP used by production build / Pages
 │   ├── icons/
 │   └── memes/
 ├── fonts/
 │
 ├── docs/                   # Start with docs/README.md (not published)
-│   ├── MAINTAINER.md       # Release, verification and copy rules
+│   ├── MAINTAINER.md       # Release and verification rules
 │   ├── CHANGELOG.md
-│   ├── SECURITY.md / OPTIMIZATION.md / AI_HANDOFF.md
+│   ├── SECURITY.md / OPTIMIZATION.md / AI_HANDOFF.md / VERCEL.md
 │   └── history/            # Archived audit / review reports
 ├── backend/                # Backend service root
 ├── tools/                  # Commands: tools/README.md; regressions: tests/
-├── .github/workflows/      # CI + Pages publish from dist/
+├── .github/workflows/      # CI, Pages publish, GitLab mirror, scheduled refreshes
+├── 网站海报/                # Offline poster source (not published)
 │
 ├── dist/                   # Generated public build (ignored)
 ├── artifacts/              # Local reports, logs, scans, checks (ignored)
+├── inabakumori-assets-src/ # Local NKNK originals (ignored)
 └── .local-notes/           # Private maintenance notes (ignored)
 ```
 
@@ -1142,6 +1162,17 @@ npm run preview
 `build:local` の成果物はデプロイしないでください。`npm run build`（`npm run check` と GitHub Pages）は
 localhost を除去し、残っていれば `tools/check-build.mjs` が失敗します。
 
+その他のコマンド：
+
+| コマンド | 用途 |
+| --- | --- |
+| `npm test` | フロントエンド、バックエンド、動作の回帰テストを実行 |
+| `npm run test:integration` | 隔離した一時データベースで実際の HTTP API を検証 |
+| `npm run check:changelog` | GitHub Actions の公開記録と push カバレッジをオンラインで照合 |
+| `npm run check:links` | 記録済みの楽曲の外部リンクをチェック |
+| `npm run optimize:images` | 最適化したヒーロー画像の WebP を生成 |
+| `npm run generate:nknk` | ローカルの原画像からギャラリーの WebP とデータを再生成 |
+
 記録済みの楽曲の外部リンクをチェック：
 
 ```bash
@@ -1158,9 +1189,9 @@ npm run check:links:strict
 
 ## ☁️ デプロイ
 
-フロントエンドは `.github/workflows/pages.yml` でビルドし、公開用の `dist/` のみを **GitHub Pages** にデプロイします。リポジトリのルートをそのまま公開しないでください。
+フロントエンドは `.github/workflows/pages.yml` でビルドし、公開用の `dist/` のみを **GitHub Pages** にデプロイします。`.github/workflows/mirror.yml` はブランチとタグを GitLab にも同期します。リポジトリのルートをそのまま公開しないでください。
 
-`main` へ push 後、同じコミットの **Verify website** と **Publish public site** の成功、公開ページ、別途 Vercel のデプロイと `/healthz` のバージョンを確認します。README と管理用文書は GitHub に保存され、公開ビルドには含まれません。
+`main` へ push 後、同じコミットの **Verify website**、**Publish public site**、**Mirror to GitLab** の成功、公開ページ、別途 Vercel のデプロイと `/healthz` のバージョンを確認します。毎日の作品情報更新と毎週の YouTube 再生数更新は、これら 3 つのワークフローを `main` ブランチに対して起動します。README と管理用文書は GitHub に保存され、公開ビルドには含まれません。
 
 アカウント機能とメッセージウォールは動的機能のため、別途 Node.js バックエンドをデプロイし、以下を設定する必要があります：
 
