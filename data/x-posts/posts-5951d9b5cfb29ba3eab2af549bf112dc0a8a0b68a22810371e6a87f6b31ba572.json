@@ -2,6 +2,61 @@
   "version": 1,
   "items": [
     {
+      "creator": "inabakumori",
+      "handle": "inabakumori",
+      "id": "2126268270965850158",
+      "url": "https://x.com/inabakumori/status/2126268270965850158",
+      "text": "新宿マルイアネックス、今週末までです！よろしくおねがいします〜",
+      "translated": false,
+      "publishedAt": "2026-11-27T10:53:54.000Z",
+      "collectedAt": "2026-11-29T13:30:32.050Z",
+      "hasVideo": false,
+      "links": [],
+      "media": [],
+      "relatedUrls": [
+        "https://x.com/ctc_rec/status/2126264519727231263"
+      ]
+    },
+    {
+      "creator": "inabakumori",
+      "handle": "inabakumori",
+      "id": "2126181820043853965",
+      "url": "https://x.com/inabakumori/status/2126181820043853965",
+      "text": "おさげちゃんパーカー\n稲葉曇・ぬくぬくにぎりめしで監修しました\n企画 CTCRECORDS様\n#RANYPOPUPSTORE #osagechan",
+      "translated": false,
+      "publishedAt": "2026-11-27T05:10:23.000Z",
+      "collectedAt": "2026-11-29T13:30:32.050Z",
+      "hasVideo": false,
+      "links": [],
+      "media": [
+        {
+          "alt": "",
+          "url": "https://pbs.twimg.com/media/HYG3Fb7b0AAvC7E.jpg"
+        },
+        {
+          "alt": "",
+          "url": "https://pbs.twimg.com/media/HYG3FcFaIAAusUf.jpg"
+        },
+        {
+          "alt": "",
+          "url": "https://pbs.twimg.com/media/HYG3FcBbwAATgi3.jpg"
+        },
+        {
+          "alt": "",
+          "url": "https://pbs.twimg.com/media/HYG3FcPbgAALzz7.jpg"
+        },
+        {
+          "alt": "",
+          "url": "https://pbs.twimg.com/media/HYG3FcDakAAug4E.jpg"
+        },
+        {
+          "alt": "",
+          "url": "https://pbs.twimg.com/media/HYG3FcMbUAAl1BM.jpg"
+        }
+      ],
+      "relatedUrls": []
+    },
+    {
       "creator": "nknk",
       "handle": "NKNK_NGRMS",
       "id": "2125524892833784164",
@@ -3376,48 +3431,6 @@
       "relatedUrls": [
         "https://x.com/inabakumori/status/1715306879138816307"
       ]
-    },
-    {
-      "creator": "inabakumori",
-      "handle": "inabakumori",
-      "id": "1715307039558385815",
-      "url": "https://x.com/inabakumori/status/1715307039558385815",
-      "text": "ヤマハ株式会社様よりβ版のプラグイン提供を受け制作した楽曲です\nVOCALOID β-STUDIO公式サイト　\nhttps://\nvocaloid.beta.yamaha.com\n\nボイスバンク『nagiβ』は、\n今回、稲葉曇が楽曲を制作するにあたり「VX-β」に選定した試作ボイスバンクです。\n落ち着きと透明感のある男性ボイスとなっております。",
-      "translated": false,
-      "publishedAt": "2023-10-20T10:00:41.000Z",
-      "collectedAt": "2026-10-18T18:09:53.813Z",
-      "hasVideo": false,
-      "links": [
-        {
-          "label": "https://\nvocaloid.beta.yamaha.com",
-          "url": "https://t.co/OvMS8UnsRt"
-        }
-      ],
-      "media": [],
-      "relatedUrls": []
-    },
-    {
-      "creator": "inabakumori",
-      "handle": "inabakumori",
-      "id": "1715306879138816307",
-      "url": "https://x.com/inabakumori/status/1715306879138816307",
-      "text": "新曲『余裕欲』投稿しました\n\nniconico　nicovideo.jp/watch/sm429156…\nYouTube　youtu.be/uZdnPgDaOpk\n\nボーカル　nagiβ & カゼヒキβ\n絵　ぬくぬくにぎりめし @NKNK_NGRMS\nBPM179です\nよろしくおねがいします\n#vocaloPost #vx_beta #sm42915661",
-      "translated": false,
-      "publishedAt": "2023-10-20T10:00:03.000Z",
-      "collectedAt": "2026-10-18T18:36:00.000Z",
-      "hasVideo": true,
-      "links": [
-        {
-          "label": "nicovideo.jp/watch/sm429156…",
-          "url": "https://www.nicovideo.jp/watch/sm42915661"
-        },
-        {
-          "label": "youtu.be/uZdnPgDaOpk",
-          "url": "https://youtu.be/uZdnPgDaOpk"
-        }
-      ],
-      "media": [],
-      "relatedUrls": []
     }
   ]
 }
