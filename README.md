@@ -17,7 +17,7 @@
 > An unofficial fan site made out of a love for **稲葉曇 / Inabakumori**.  
 > Browse songs and their sources, collected X posts, NKNK illustrations and 4-panel comics, and creator links, with a message wall and account features.
 
-🌐 **Live site:** [osagechan.top](https://osagechan.top/)
+🌐 [osagechan.top](https://osagechan.top/) · [Song archive](https://osagechan.top/songs.html) · [Post archive](https://osagechan.top/updates.html) · [4-panel comics](https://osagechan.top/nknk-comics.html) · [Little calendar](https://osagechan.top/calendar.html)
 
 ![Build](https://github.com/9178osage/inabakumori-site/actions/workflows/check.yml/badge.svg)
 ![Pages](https://github.com/9178osage/inabakumori-site/actions/workflows/pages.yml/badge.svg)
@@ -61,22 +61,22 @@ The project is still evolving. It is not meant to be authoritative or exhaustive
 - Search-result count
 - Sort by original order, recorded views, or title
 - Save star favorites in this browser and filter to favorites
-- Browse the song archive by album or year; individual pages provide release details, credits, and sources, with unverified information marked
+- Browse the song archive by album or year. Song pages give release details, credits, and sources. Credit roles and source descriptions follow the interface language, and unverified details are marked
 - On mobile, start with selected songs and expand to search the full library
 
 ### 🗂️ Collected Posts & Creator Updates
 
 - The homepage shows each creator's latest collected X post, with its collection time
-- Read collected posts in paginated archives, filter by creator, and resume your reading position
-- Keep original text alongside Chinese and English summaries where available; view images and videos at the original post
+- Browse posts by creator. With JavaScript enabled, old post links and “Continue where you left off” still take you to the same post after it moves to another archive page
+- Read the original text in any interface language. The Chinese and English views also show a summary when one is available. Open the original post for images and videos
 - Browse YouTube, pixiv, and CAMPFIRE work updates on the first archive page and filter by creator
-- Collection is incomplete and is not a live X feed; work-source checks run daily, while YouTube view counts refresh weekly
+- X posts are collected in batches. The first archive page lists the coverage for each creator. Work updates are checked daily and YouTube view counts weekly
 
 ### 🖼️ Gallery, Comics & Little Calendar
 
 - Browse NKNK illustrations in a scrolling gallery, open larger images, and pinch to zoom on mobile
-- From the homepage NKNK heading, open the 4-panel comics page, jump by number, and view larger images; the English interface shows the English editions
-- The “Secret little calendar” counts days since the latest collected Inabakumori YouTube song, using Japan time
+- Open the 4-panel comics from the NKNK heading on the homepage, jump to a strip by number, or open the full image. The English view shows translated strips with corrections below the images where needed
+- The “Secret little calendar” counts days in Japan time from the latest confirmed Inabakumori song video on YouTube. It keeps that release date even after the video leaves the recent uploads list
 
 ### 🌐 Languages
 
@@ -363,11 +363,13 @@ npm run check:links:strict
 
 ## ☁️ Deployment
 
-The frontend is deployed to **GitHub Pages** by `.github/workflows/pages.yml`. The workflow builds the public directory, runs the release checks, and deploys only `dist/`. `.github/workflows/mirror.yml` also mirrors branches and tags to GitLab.
+The frontend is deployed to **GitHub Pages** by `.github/workflows/pages.yml`. The workflow builds the public directory, runs the release checks, and deploys only `dist/`. `.github/workflows/mirror.yml` mirrors the `main` branch and tags to GitLab.
 
 The repository root contains source files, test tools, backend code, and documentation. It must not be used as the Pages artifact.
 
-After pushing to `main`, confirm **Verify website**, **Publish public site**, and **Mirror to GitLab** succeeded for the exact commit, then check the live pages. Verify the separate Vercel deployment and `/healthz` version too. The daily creator-update refresh and the weekly YouTube view-count refresh dispatch those three workflows against the `main` branch. README and maintenance documents stay in GitHub and are not included in the public build.
+After pushing to `main`, confirm **Verify website**, **Publish public site**, and **Mirror to GitLab** succeeded for that commit. Check the live pages and confirm that the separate Vercel deployment serves the same version at `/healthz`. The README and maintenance guides are published only in the repository.
+
+When the daily creator update or weekly YouTube view-count refresh produces a new commit, it triggers all three workflows on `main` and records the commit SHA from the successful mirror run.
 
 Because the account system and message wall are dynamic, they also require a separately hosted Node.js backend configured with:
 
@@ -445,7 +447,7 @@ I like Inabakumori, so I made a “Weather Observation Station” — a nod to t
 > 一个因为喜欢 **稲葉曇 / Inabakumori** 而做出来的非官方粉丝网站。  
 > 整理歌曲及来源、已收录的 X 帖子、NKNK 插画与四格漫画、创作者链接，也提供留言墙与账号功能。
 
-🌐 **在线访问：** [osagechan.top](https://osagechan.top/)
+🌐 [osagechan.top](https://osagechan.top/) · [歌曲档案](https://osagechan.top/songs.html) · [帖子档案](https://osagechan.top/updates.html) · [四格漫画](https://osagechan.top/nknk-comics.html) · [小日历](https://osagechan.top/calendar.html)
 
 ---
 
@@ -476,22 +478,22 @@ I like Inabakumori, so I made a “Weather Observation Station” — a nod to t
 - 搜索结果计数
 - 按原始顺序、已记录播放量或曲名排序
 - 在当前浏览器保存星标收藏，并筛选只看收藏
-- 歌曲档案按专辑或年份浏览；单曲页提供发行资料、制作署名和来源，明确标出未核实信息
+- 歌曲档案可按专辑或年份浏览。单曲页列出发行资料、制作署名和来源，制作分工与来源说明支持中英日三语，未核实的资料会单独标出
 - 手机首页先展示精选歌曲，可展开搜索全部歌曲
 
 ### 🗂️ 帖子档案与作品动态
 
 - 首页分别展示两位创作者最新收录的一条 X 帖子，并标明本站收录时间
-- 帖子档案支持分页、按创作者浏览及继续上次阅读
-- 保留原语言正文，部分帖子附中文、英文大意；图片和视频请到原帖查看
+- 帖子档案可按创作者浏览。启用 JavaScript 时，即使帖子移到其他分页，旧链接和「继续上次阅读」仍能定位到同一条帖子
+- 三种语言界面均保留原文。有释义的帖子会在中文或英文界面显示对应大意，图片和视频可到原帖查看
 - 档案第一页保留 YouTube、pixiv、CAMPFIRE 作品动态，可按创作者筛选
-- 收录尚不完整，也不是 X 实时动态；作品来源每天核对，YouTube 播放量每周刷新
+- X 帖子分批收录，档案第一页列出每位创作者的收录范围。作品动态每天核对，YouTube 播放量每周刷新
 
 ### 🖼️ 插画画廊、四格漫画与小日历
 
 - NKNK 插画滚动画廊支持打开大图，手机可双指缩放
-- 从首页 NKNK 标题进入四格漫画页，可按编号跳转或打开大图；英文界面显示英文版
-- 「神秘小日历」按日本时间显示距最新收录的稲葉曇 YouTube 歌曲发布已过多少天
+- 从首页 NKNK 标题进入四格漫画，可按编号跳转或打开大图。英文界面显示译版，需要勘误的地方标在对应图片下方
+- 「神秘小日历」按日本时间显示稲葉曇最近一首已确认在 YouTube 发布的歌曲距今多少天。视频移出最近上传列表后，日历仍保留该发布日期
 
 ### 🌐 多语言
 
@@ -777,11 +779,13 @@ npm run check:links:strict
 
 ## ☁️ 部署说明
 
-前端由 `.github/workflows/pages.yml` 自动构建并部署到 **GitHub Pages**。工作流会运行发布前检查，只把 `dist/` 作为公开构建产物。`.github/workflows/mirror.yml` 会把分支和标签同步到 GitLab。
+前端由 `.github/workflows/pages.yml` 自动构建并部署到 **GitHub Pages**。工作流会运行发布前检查，只把 `dist/` 作为公开构建产物。`.github/workflows/mirror.yml` 将 `main` 分支和标签同步到 GitLab。
 
 仓库根目录包含源代码、测试工具、后端和文档，不能直接作为 Pages 静态目录。
 
-推送 `main` 后，须确认同一提交的 **Verify website**、**Publish public site** 与 **Mirror to GitLab** 均成功，再核对线上页面；另行确认 Vercel 部署及 `/healthz` 版本。每日作品动态刷新和每周 YouTube 播放量刷新会针对 `main` 分支派发这三条流程。README 和维护文档保存在 GitHub，不包含在网站公开产物中。
+推送 `main` 后，确认同一提交的 **Verify website**、**Publish public site** 与 **Mirror to GitLab** 均成功，再核对线上页面，并确认独立部署的 Vercel 后端在 `/healthz` 返回该提交的版本。README 和维护文档仅随源码发布。
+
+每日作品动态刷新或每周 YouTube 播放量刷新产生新提交时，才会在 `main` 上触发这三条流程，并记录镜像作业成功时对应的提交 SHA。
 
 账号系统和留言墙属于动态功能，因此还需要单独部署 Node.js 后端，并配置：
 
@@ -857,7 +861,7 @@ npm run check:links:strict
 > **稲葉曇 / Inabakumori** が好きで作った、非公式のファンサイトです。  
 > 楽曲と出典、収集済みの X 投稿、NKNK のイラストや4コマ漫画、関連リンクをまとめ、メッセージウォールやアカウント機能も用意しています。
 
-🌐 **サイトを見る：** [osagechan.top](https://osagechan.top/)
+🌐 [osagechan.top](https://osagechan.top/) · [楽曲アーカイブ](https://osagechan.top/songs.html) · [投稿アーカイブ](https://osagechan.top/updates.html) · [4コマ漫画](https://osagechan.top/nknk-comics.html) · [小さなカレンダー](https://osagechan.top/calendar.html)
 
 ---
 
@@ -888,22 +892,22 @@ npm run check:links:strict
 - 検索結果件数の表示
 - 元の順序・記録済み再生回数・曲名で並べ替え
 - このブラウザーに星付きのお気に入りを保存し、絞り込み表示
-- 楽曲アーカイブをアルバムまたは年で絞り込み、個別ページで発売情報・クレジット・出典を確認（未確認の情報は明記）
+- 楽曲アーカイブはアルバム別・年別に閲覧できます。各曲のページにはリリース情報・クレジット・出典があり、制作の担当や出典の説明を3言語で読めます。未確認の情報にはその旨を明記しています
 - モバイルでは選曲リストから始め、展開して全曲を検索
 
 ### 🗂️ 投稿アーカイブ・作品情報
 
 - ホームには各クリエイターの最新収集済み X 投稿を 1 件ずつ、収集日時とともに表示
-- ページ分割された投稿アーカイブ、クリエイター別表示、前回の読書位置への復帰
-- 原文を保持し、一部に中国語・英語の要約を掲載（画像・動画は元の投稿で閲覧）
+- 投稿はクリエイター別に閲覧できます。JavaScript が有効なら、投稿が別のページに移っても、以前のリンクや「前回の続きから読む」で同じ投稿を開けます
+- どの表示言語でも投稿の原文を読めます。要約がある投稿は中国語・英語の画面でそれぞれの言語の要約も表示します。画像・動画は元の投稿でご覧ください
 - アーカイブの最初のページに YouTube・pixiv・CAMPFIRE の作品情報を掲載し、クリエイターで絞り込み
-- 収集は未完了で、X のリアルタイムフィードではありません。作品の出典は毎日、YouTube 再生回数は毎週確認
+- X の投稿は順次収録しており、各クリエイターの収録範囲はアーカイブの1ページ目で確認できます。作品情報の更新は毎日、YouTube の再生回数は毎週確認します
 
 ### 🖼️ ギャラリー・4コマ漫画・小さなカレンダー
 
 - NKNK のイラストをスクロール式ギャラリーで閲覧し、大きな画像を開く（モバイルではピンチズームに対応）
-- ホームページの NKNK 見出しから4コマ漫画ページを開き、番号で移動したり大きな画像を表示できます。英語表示では英語版を使います
-- 「ひみつの小さなカレンダー」で、最新収集済みの稲葉曇の YouTube 楽曲公開からの日数を日本時間で表示
+- ホームの NKNK の見出しから4コマ漫画を開き、番号で選んだり画像を拡大したりできます。英語表示では英訳版を掲載し、訳文に訂正がある場合は画像の下に記しています
+- 「ひみつの小さなカレンダー」には、YouTube で公開を確認した稲葉曇の最新曲の公開日から、日本時間で何日たったかを表示します。動画が最近の投稿一覧から外れても、その公開日を保持します
 
 ### 🌐 多言語対応
 
@@ -1189,9 +1193,11 @@ npm run check:links:strict
 
 ## ☁️ デプロイ
 
-フロントエンドは `.github/workflows/pages.yml` でビルドし、公開用の `dist/` のみを **GitHub Pages** にデプロイします。`.github/workflows/mirror.yml` はブランチとタグを GitLab にも同期します。リポジトリのルートをそのまま公開しないでください。
+フロントエンドは `.github/workflows/pages.yml` でビルドし、公開用の `dist/` のみを **GitHub Pages** にデプロイします。`.github/workflows/mirror.yml` は `main` ブランチとタグを GitLab に同期します。リポジトリのルートをそのまま公開しないでください。
 
-`main` へ push 後、同じコミットの **Verify website**、**Publish public site**、**Mirror to GitLab** の成功、公開ページ、別途 Vercel のデプロイと `/healthz` のバージョンを確認します。毎日の作品情報更新と毎週の YouTube 再生数更新は、これら 3 つのワークフローを `main` ブランチに対して起動します。README と管理用文書は GitHub に保存され、公開ビルドには含まれません。
+`main` へ push したら、同じコミットで **Verify website**、**Publish public site**、**Mirror to GitLab** がすべて成功したことを確認します。公開ページを確認し、別途デプロイされる Vercel バックエンドの `/healthz` が同じバージョンを返すことも確認してください。README と管理用文書はリポジトリでのみ公開しています。
+
+毎日の作品情報更新や毎週の YouTube 再生回数の更新で新しいコミットができると、`main` 上でこの3つのワークフローを起動し、成功したミラー処理が対象としたコミットの SHA を記録します。
 
 アカウント機能とメッセージウォールは動的機能のため、別途 Node.js バックエンドをデプロイし、以下を設定する必要があります：
 
