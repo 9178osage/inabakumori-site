@@ -2,6 +2,8 @@ name: Mirror to GitLab
 
 on:
   push:
+    branches: [main]
+    tags: ["*"]
   delete:
   workflow_dispatch:
 
@@ -14,10 +16,11 @@ concurrency:
 
 jobs:
   mirror:
+    if: github.actor != 'dependabot[bot]' && (github.event_name != 'delete' || github.event.ref_type == 'tag')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - name: Push branches and tags to GitLab
+      - name: Push main and tags to GitLab
         env:
           GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
           GH_TOKEN: ${{ github.token }}
@@ -49,4 +52,4 @@ jobs:
           GIT_CONFIG_KEY_0="http.https://gitlab.com/.extraheader" \
           GIT_CONFIG_VALUE_0="Authorization: Basic ${GITLAB_AUTH}" \
             git push --prune "https://gitlab.com/personal-projects7420146/${REPO_NAME}.git" \
-            '+refs/heads/*:refs/heads/*' '+refs/tags/*:refs/tags/*'
+            '+refs/heads/main:refs/heads/main' '+refs/tags/*:refs/tags/*'

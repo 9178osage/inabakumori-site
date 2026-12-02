@@ -268,5 +268,9 @@ test("both scheduled refreshes dispatch and confirm the GitLab mirror after thei
   assert.match(mirror, /GIT_CONFIG_KEY_0="http\.https:\/\/gitlab\.com\/\.extraheader"/u);
   assert.match(mirror, /GIT_CONFIG_VALUE_0="Authorization: Basic \$\{GH_AUTH\}"/u);
   assert.match(mirror, /GIT_CONFIG_VALUE_0="Authorization: Basic \$\{GITLAB_AUTH\}"/u);
+  assert.match(mirror, /push:\n    branches: \[main\]\n    tags: \["\*"\]/u, "the mirror only triggers push on main and tags");
+  assert.match(mirror, /if:\s+github\.actor != 'dependabot\[bot\]' && \(github\.event_name != 'delete' \|\| github\.event\.ref_type == 'tag'\)/u, "the mirror skips dependabot and branch deletions");
+  assert.match(mirror, /'\+refs\/heads\/main:refs\/heads\/main' '\+refs\/tags\/\*:refs\/tags\/\*'/u, "the mirror only pushes main and tags");
+  assert.doesNotMatch(mirror, /'\+refs\/heads\/\*:refs\/heads\/\*'/u, "the mirror must not push temporary branches");
 });
 
