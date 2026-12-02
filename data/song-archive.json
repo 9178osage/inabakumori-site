@@ -181,6 +181,7 @@
         "ja": "日本での公開日を作者の当日の公開投稿で確認。正確な公開時刻は未確認。"
       },
       "vocal": "彩澄しゅお & 彩澄りりせ",
+      "vocalTranslations": {"zh": "彩澄しゅお、彩澄りりせ", "en": "Asumi Shuo & Asumi Ririse", "ja": "彩澄しゅお & 彩澄りりせ"},
       "credits": [
         {
           "role": "music",
@@ -245,6 +246,7 @@
         },
         {
           "label": "X @inabakumori（首映预告）",
+          "labelTranslations": {"en": "X @inabakumori (premiere announcement)", "ja": "X @inabakumori（プレミア公開の予告）"},
           "url": "https://x.com/inabakumori/status/2014993862406877436"
         }
       ],
@@ -281,6 +283,7 @@
         },
         {
           "label": "X @inabakumori（首映预告）",
+          "labelTranslations": {"en": "X @inabakumori (premiere announcement)", "ja": "X @inabakumori（プレミア公開の予告）"},
           "url": "https://x.com/inabakumori/status/2030297425525854218"
         }
       ],
@@ -611,6 +614,7 @@
       "releasedAt": "2024-04-19T11:00:19Z",
       "releaseNote": { "zh": "YouTube 首映（Premiere）开始时间。", "en": "YouTube Premiere start time.", "ja": "YouTube プレミア公開の開始日時。" },
       "vocal": "歌愛ユキ（Backing Vocal: 初音ミク）",
+      "vocalTranslations": {"zh": "歌爱雪（和声：初音未来）", "en": "Kaai Yuki (backing vocals by Hatsune Miku)", "ja": "歌愛ユキ（コーラス：初音ミク）"},
       "credits": [
         { "role": "music", "name": "稲葉曇" },
         { "role": "illustration", "name": "ぬくぬくにぎりめし", "url": "https://x.com/NKNK_NGRMS" },
@@ -679,7 +683,7 @@
       ],
       "unverified": ["illustration", "animation"],
       "sources": [
-        { "label": "YouTube（宮下遊 miy_yuu / Official Channel）", "url": "https://www.youtube.com/watch?v=LqlD2Btv0KI" }
+        { "label": "YouTube（宮下遊 miy_yuu / Official Channel）", "labelTranslations": {"en": "YouTube (Miyashita Yuu’s official channel)", "ja": "YouTube（宮下遊 公式チャンネル）"}, "url": "https://www.youtube.com/watch?v=LqlD2Btv0KI" }
       ],
       "checkedAt": "2026-10-28"
     },
@@ -709,14 +713,17 @@
       "sources": [
         {
           "label": "YouTube 官方发行音轨",
+          "labelTranslations": {"en": "Official audio on YouTube", "ja": "YouTube 公式配信音源"},
           "url": "https://www.youtube.com/watch?v=lYtZ5oMs3_8"
         },
         {
           "label": "niconico 作者 1st 专辑预告",
+          "labelTranslations": {"en": "Artist’s first album preview on niconico", "ja": "作者による1stアルバムの予告（ニコニコ動画）"},
           "url": "https://www.nicovideo.jp/watch/sm35914989"
         },
         {
           "label": "UtaTen 正版曲目演唱资料",
+          "labelTranslations": {"en": "Vocal credit in UtaTen’s licensed song listing", "ja": "UtaTenの許諾済み楽曲ページ（歌唱クレジット）"},
           "url": "https://utaten.com/lyric/mi22122407/"
         }
       ],
@@ -752,10 +759,12 @@
       "sources": [
         {
           "label": "YouTube 官方发行音轨",
+          "labelTranslations": {"en": "Official audio on YouTube", "ja": "YouTube 公式配信音源"},
           "url": "https://www.youtube.com/watch?v=e5d-DvD55OI"
         },
         {
           "label": "niconico 作者 1st 专辑预告",
+          "labelTranslations": {"en": "Artist’s first album preview on niconico", "ja": "作者による1stアルバムの予告（ニコニコ動画）"},
           "url": "https://www.nicovideo.jp/watch/sm35914989"
         }
       ],
@@ -775,6 +784,7 @@
           },
           {
             "label": "初音ミク Wiki",
+            "labelTranslations": {"en": "Hatsune Miku Wiki", "ja": "初音ミク Wiki"},
             "url": "https://w.atwiki.jp/hmiku/pages/62974.html"
           }
         ]
@@ -803,6 +813,7 @@
       "sources": [
         {
           "label": "niconico 合辑主办方预告",
+          "labelTranslations": {"en": "Compilation organizer’s preview on niconico", "ja": "コンピレーション主催者の予告（ニコニコ動画）"},
           "url": "https://www.nicovideo.jp/watch/sm29923112"
         },
         {
@@ -811,14 +822,17 @@
         },
         {
           "label": "youth. 官方演唱资料",
+          "labelTranslations": {"en": "Official vocal credits for youth.", "ja": "youth. 公式の歌唱クレジット"},
           "url": "https://youth-compilation.wixsite.com/lyrics/blank"
         },
         {
           "label": "niconico 作者 1st 专辑预告",
+          "labelTranslations": {"en": "Artist’s first album preview on niconico", "ja": "作者による1stアルバムの予告（ニコニコ動画）"},
           "url": "https://www.nicovideo.jp/watch/sm35914989"
         },
         {
           "label": "YouTube 官方发行音轨",
+          "labelTranslations": {"en": "Official audio on YouTube", "ja": "YouTube 公式配信音源"},
           "url": "https://www.youtube.com/watch?v=n8O_gZ0Ebbs"
         }
       ],
@@ -862,18 +876,22 @@
       "sources": [
         {
           "label": "YouTube 官方发行音轨",
+          "labelTranslations": {"en": "Official audio on YouTube", "ja": "YouTube 公式配信音源"},
           "url": "https://www.youtube.com/watch?v=xyrUvwVpDRI"
         },
         {
           "label": "发行商 The Orchard Japan 专辑资料",
+          "labelTranslations": {"en": "Album details from distributor The Orchard Japan", "ja": "配信元 The Orchard Japan のアルバム情報"},
           "url": "https://prtimes.jp/main/html/rd/p/000000345.000055377.html"
         },
         {
           "label": "作者本人逐曲访谈",
+          "labelTranslations": {"en": "Track-by-track interview with the artist", "ja": "作者本人による各曲解説インタビュー"},
           "url": "https://realsound.jp/2022/03/post-991199.html"
         },
         {
           "label": "JOYSOUND 官方曲目资料",
+          "labelTranslations": {"en": "JOYSOUND’s official song listing", "ja": "JOYSOUND 公式楽曲情報"},
           "url": "https://www.joysound.com/web/search/song/917764"
         }
       ],
@@ -917,6 +935,7 @@
       "sources": [
         {
           "label": "niconico 合辑主办方预告",
+          "labelTranslations": {"en": "Compilation organizer’s preview on niconico", "ja": "コンピレーション主催者の予告（ニコニコ動画）"},
           "url": "https://www.nicovideo.jp/watch/sm31689316"
         },
         {
@@ -925,14 +944,17 @@
         },
         {
           "label": "YouTube 官方发行音轨",
+          "labelTranslations": {"en": "Official audio on YouTube", "ja": "YouTube 公式配信音源"},
           "url": "https://www.youtube.com/watch?v=n9xlE973OMs"
         },
         {
           "label": "发行商 The Orchard Japan 专辑资料",
+          "labelTranslations": {"en": "Album details from distributor The Orchard Japan", "ja": "配信元 The Orchard Japan のアルバム情報"},
           "url": "https://prtimes.jp/main/html/rd/p/000000345.000055377.html"
         },
         {
           "label": "JOYSOUND 官方曲目资料",
+          "labelTranslations": {"en": "JOYSOUND’s official song listing", "ja": "JOYSOUND 公式楽曲情報"},
           "url": "https://www.joysound.com/web/search/song/917765"
         }
       ],
@@ -976,10 +998,12 @@
       "sources": [
         {
           "label": "合辑官方发行资料",
+          "labelTranslations": {"en": "Official compilation release information", "ja": "コンピレーションの公式リリース情報"},
           "url": "https://trudist.tumblr.com/"
         },
         {
           "label": "niconico 合辑主办方预告",
+          "labelTranslations": {"en": "Compilation organizer’s preview on niconico", "ja": "コンピレーション主催者の予告（ニコニコ動画）"},
           "url": "https://www.nicovideo.jp/watch/sm34148251"
         },
         {
@@ -988,14 +1012,17 @@
         },
         {
           "label": "YouTube 官方发行音轨",
+          "labelTranslations": {"en": "Official audio on YouTube", "ja": "YouTube 公式配信音源"},
           "url": "https://www.youtube.com/watch?v=1_8pQVYJtwQ"
         },
         {
           "label": "发行商 The Orchard Japan 专辑资料",
+          "labelTranslations": {"en": "Album details from distributor The Orchard Japan", "ja": "配信元 The Orchard Japan のアルバム情報"},
           "url": "https://prtimes.jp/main/html/rd/p/000000345.000055377.html"
         },
         {
           "label": "JOYSOUND 官方曲目资料",
+          "labelTranslations": {"en": "JOYSOUND’s official song listing", "ja": "JOYSOUND 公式楽曲情報"},
           "url": "https://www.joysound.com/web/search/song/917766"
         }
       ],
@@ -1036,11 +1063,13 @@
         },
         {
           "role": "arrangement",
-          "name": "稲葉曇（リズム、ベース、その他）"
+          "name": "稲葉曇（リズム、ベース、その他）",
+          "nameTranslations": {"zh": "稲葉曇（节奏、贝斯等）", "en": "Inabakumori (rhythm, bass and more)", "ja": "稲葉曇（リズム、ベース、その他）"}
         },
         {
           "role": "arrangement",
-          "name": "Neru（ギター、その他）"
+          "name": "Neru（ギター、その他）",
+          "nameTranslations": {"zh": "Neru（吉他等）", "en": "Neru (guitar and more)", "ja": "Neru（ギター、その他）"}
         }
       ],
       "unverified": [
@@ -1051,18 +1080,22 @@
       "sources": [
         {
           "label": "キメラ 官方企划与制作分工",
+          "labelTranslations": {"en": "Official キメラ project details and credits", "ja": "キメラ公式サイト（企画・制作クレジット）"},
           "url": "https://chimera12.com/"
         },
         {
           "label": "TuneCore 官方数字发行资料",
+          "labelTranslations": {"en": "Digital release details from TuneCore", "ja": "TuneCore 公式配信情報"},
           "url": "https://www.tunecore.co.jp/the-magazine/newreleases/179389"
         },
         {
           "label": "YouTube 官方发行音轨",
+          "labelTranslations": {"en": "Official audio on YouTube", "ja": "YouTube 公式配信音源"},
           "url": "https://www.youtube.com/watch?v=vnJE7k9Wiag"
         },
         {
           "label": "UtaTen 正版曲目演唱资料",
+          "labelTranslations": {"en": "Vocal credit in UtaTen’s licensed song listing", "ja": "UtaTenの許諾済み楽曲ページ（歌唱クレジット）"},
           "url": "https://utaten.com/lyric/mi22080207/"
         }
       ],
@@ -1087,6 +1120,7 @@
       "releasedAt": "2022-03-23",
       "albumRelease": "2022-03-23",
       "vocal": "歌愛ユキ（サビでは鳴花ヒメも参加）",
+      "vocalTranslations": {"zh": "歌爱雪（副歌还有鸣花Hime参与演唱）", "en": "Kaai Yuki, joined by MEIKA Hime in the chorus", "ja": "歌愛ユキ（サビでは鳴花ヒメも参加）"},
       "credits": [
         {
           "role": "music",
@@ -1119,10 +1153,12 @@
       "sources": [
         {
           "label": "作者官方 BOOTH（专辑）",
+          "labelTranslations": {"en": "Album on the artist’s official BOOTH shop", "ja": "作者の公式BOOTH（アルバム）"},
           "url": "https://inabakumori.booth.pm/items/3896396"
         },
         {
           "label": "Real Sound（作者本人专访）",
+          "labelTranslations": {"en": "Real Sound interview with the artist", "ja": "Real Sound（作者本人へのインタビュー）"},
           "url": "https://realsound.jp/2022/03/post-991199.html"
         }
       ]
@@ -1179,10 +1215,12 @@
       "sources": [
         {
           "label": "发行商 NBCUniversal（特典 CD）",
+          "labelTranslations": {"en": "Bonus CD listing from NBCUniversal", "ja": "発売元 NBCユニバーサル（特典CD）"},
           "url": "https://nbcuni-music.com/deco27/"
         },
         {
           "label": "OTOIRO（原曲词曲）",
+          "labelTranslations": {"en": "OTOIRO (original song’s lyrics and composition credits)", "ja": "OTOIRO（原曲の作詞・作曲）"},
           "url": "https://otoiro.co.jp/topics/103730/"
         }
       ]
@@ -1230,10 +1268,12 @@
       "sources": [
         {
           "label": "X @inabakumori（Cover 发布帖）",
+          "labelTranslations": {"en": "X @inabakumori (cover release post)", "ja": "X @inabakumori（カバー公開の投稿）"},
           "url": "https://x.com/inabakumori/status/1776252522795327550"
         },
         {
           "label": "wowaka 官方 piapro（原曲）",
+          "labelTranslations": {"en": "Original song on wowaka’s official piapro page", "ja": "wowaka 公式piapro（原曲）"},
           "url": "https://piapro.jp/t/emdO"
         }
       ]
@@ -1274,6 +1314,7 @@
       "sources": [
         {
           "label": "X @inabakumori（作者视频帖）",
+          "labelTranslations": {"en": "X @inabakumori (artist’s video post)", "ja": "X @inabakumori（作者の動画投稿）"},
           "url": "https://x.com/inabakumori/status/911617146429390848"
         }
       ]
@@ -1321,14 +1362,17 @@
       "sources": [
         {
           "label": "发行商 Subcul-rise（ベノマ）",
+          "labelTranslations": {"en": "Distributor Subcul-rise (ベノマ)", "ja": "発売元 Subcul-rise（ベノマ）"},
           "url": "https://subcul-rise.jp/kairiki_bear/"
         },
         {
           "label": "X @inabakumori（演唱确认）",
+          "labelTranslations": {"en": "X @inabakumori (vocal credit confirmation)", "ja": "X @inabakumori（歌唱クレジットの確認）"},
           "url": "https://x.com/inabakumori/status/1214157039003303936"
         },
         {
           "label": "X @inabakumori（发行日）",
+          "labelTranslations": {"en": "X @inabakumori (release date)", "ja": "X @inabakumori（発売日）"},
           "url": "https://x.com/inabakumori/status/1217418161470881795"
         }
       ]
@@ -1373,6 +1417,7 @@
           },
           {
             "label": "网易云音乐（发行信息）",
+            "labelTranslations": {"en": "NetEase Cloud Music (release details)", "ja": "NetEase Cloud Music（リリース情報）"},
             "url": "https://music.163.com/song?id=1858071864"
           }
         ]
@@ -1380,22 +1425,27 @@
       "sources": [
         {
           "label": "YouTube 官方发行音轨（TuneCore Japan）",
+          "labelTranslations": {"en": "Official YouTube audio from TuneCore Japan", "ja": "YouTube 公式配信音源（TuneCore Japan）"},
           "url": "https://www.youtube.com/watch?v=2A46CwhV4aE"
         },
         {
           "label": "Apple Music（《二面性 / 濁》）",
+          "labelTranslations": {"en": "Apple Music (二面性 / 濁)", "ja": "Apple Music（『二面性 / 濁』）"},
           "url": "https://music.apple.com/jp/album/1574839476?i=1574839670"
         },
         {
           "label": "X @dokotana（配信预告）",
+          "labelTranslations": {"en": "X @dokotana (digital release announcement)", "ja": "X @dokotana（配信の予告）"},
           "url": "https://x.com/dokotana/status/1410199686971936772"
         },
         {
           "label": "X @inabakumori（Remix 参加）",
+          "labelTranslations": {"en": "X @inabakumori (remix contribution)", "ja": "X @inabakumori（リミックス参加）"},
           "url": "https://x.com/inabakumori/status/1410199640243245058"
         },
         {
           "label": "ちいたな官方 niconico（原曲）",
+          "labelTranslations": {"en": "Original song on ちいたな’s official niconico page", "ja": "ちいたな公式ニコニコ動画（原曲）"},
           "url": "https://www.nicovideo.jp/watch/sm34128998"
         }
       ]
@@ -1425,10 +1475,12 @@
       "sources": [
         {
           "label": "NKNK 官方 YouTube 说明",
+          "labelTranslations": {"en": "NKNK’s official YouTube video description", "ja": "NKNK 公式YouTubeの動画説明欄"},
           "url": "https://www.youtube.com/watch?v=KK9nXYdmkiM"
         },
         {
           "label": "X @NKNK_NGRMS（2019-04-12 曲名说明）",
+          "labelTranslations": {"en": "X @NKNK_NGRMS (song title clarification, 2019-04-12)", "ja": "X @NKNK_NGRMS（2019-04-12 曲名についての説明）"},
           "url": "https://x.com/NKNK_NGRMS/status/1116676713637761024"
         }
       ],
@@ -1479,10 +1531,12 @@
       "sources": [
         {
           "label": "NKNK 官方 YouTube 说明",
+          "labelTranslations": {"en": "NKNK’s official YouTube video description", "ja": "NKNK 公式YouTubeの動画説明欄"},
           "url": "https://www.youtube.com/watch?v=QpKaP3oGBXE"
         },
         {
           "label": "作者 2020 年视频帖",
+          "labelTranslations": {"en": "Artist’s 2020 video post", "ja": "作者による2020年の動画投稿"},
           "url": "https://x.com/inabakumori/status/1240563815533576192"
         }
       ],
@@ -1506,6 +1560,7 @@
           },
           {
             "label": "初音ミク Wiki",
+            "labelTranslations": {"en": "Hatsune Miku Wiki", "ja": "初音ミク Wiki"},
             "url": "https://w.atwiki.jp/hmiku/pages/44844.html"
           }
         ]
@@ -1518,19 +1573,23 @@
       "credits": [
         {
           "role": "music",
-          "name": "ナユタン星人（原曲）"
+          "name": "ナユタン星人（原曲）",
+          "nameTranslations": {"zh": "ナユタン星人（原曲）", "en": "ナユタン星人 (original song)", "ja": "ナユタン星人（原曲）"}
         },
         {
           "role": "arrangement",
-          "name": "稲葉曇（1:51 からの担当パート）"
+          "name": "稲葉曇（1:51 からの担当パート）",
+          "nameTranslations": {"zh": "稲葉曇（负责从 1:51 开始的段落）", "en": "Inabakumori (section starting at 1:51)", "ja": "稲葉曇（1:51 からの担当パート）"}
         },
         {
           "role": "illustration",
-          "name": "ぬくぬくにぎりめし（稲葉曇パート）"
+          "name": "ぬくぬくにぎりめし（稲葉曇パート）",
+          "nameTranslations": {"zh": "ぬくぬくにぎりめし（稲葉曇负责的段落）", "en": "Nukunuku Nigirimeshi (Inabakumori’s section)", "ja": "ぬくぬくにぎりめし（稲葉曇パート）"}
         },
         {
           "role": "movie",
-          "name": "水呑朔（動画編集）"
+          "name": "水呑朔（動画編集）",
+          "nameTranslations": {"zh": "水呑朔（视频剪辑）", "en": "水呑朔 (video editing)", "ja": "水呑朔（動画編集）"}
         }
       ],
       "unverified": [
@@ -1539,18 +1598,22 @@
       "sources": [
         {
           "label": "ナユタン星人 官方合作 MV",
+          "labelTranslations": {"en": "Official collaborative music video from ナユタン星人", "ja": "ナユタン星人公式の合作MV"},
           "url": "https://www.youtube.com/watch?v=Vb-z6AR-2F0"
         },
         {
           "label": "作者 MV 发布帖",
+          "labelTranslations": {"en": "Artist’s music video release post", "ja": "作者によるMV公開の投稿"},
           "url": "https://x.com/inabakumori/status/1515634605789171712"
         },
         {
           "label": "官方企划站（先行专辑）",
+          "labelTranslations": {"en": "Official project site (advance album release)", "ja": "企画公式サイト（先行リリースのアルバム）"},
           "url": "https://chimera12.com/"
         },
         {
           "label": "原曲官方 niconico",
+          "labelTranslations": {"en": "Official niconico upload of the original song", "ja": "ニコニコ動画の公式原曲投稿"},
           "url": "https://www.nicovideo.jp/watch/sm30177801"
         }
       ],
@@ -1584,6 +1647,7 @@
       "sources": [
         {
           "label": "作者官方 SoundCloud",
+          "labelTranslations": {"en": "Artist’s official SoundCloud", "ja": "作者の公式SoundCloud"},
           "url": "https://soundcloud.com/inabakumori/wasurenbounonekokaburi"
         }
       ],
@@ -1618,18 +1682,22 @@
       "sources": [
         {
           "label": "作者 2019 官方 MV（明确说明原版演唱）",
+          "labelTranslations": {"en": "Artist’s official 2019 music video (identifies the original vocalist)", "ja": "作者の2019年公式MV（原版のボーカルを明記）"},
           "url": "https://www.youtube.com/watch?v=-5T-L0b43no"
         },
         {
           "label": "合辑主办官方 niconico 预告",
+          "labelTranslations": {"en": "Compilation organizer’s official niconico preview", "ja": "コンピレーション主催者の公式予告（ニコニコ動画）"},
           "url": "https://www.nicovideo.jp/watch/sm32459951"
         },
         {
           "label": "合辑主办官方 YouTube 预告",
+          "labelTranslations": {"en": "Compilation organizer’s official YouTube preview", "ja": "コンピレーション主催者の公式予告（YouTube）"},
           "url": "https://www.youtube.com/watch?v=nvWOmmt0MV8"
         },
         {
           "label": "作者合辑说明",
+          "labelTranslations": {"en": "Artist’s notes on the compilation", "ja": "作者によるコンピレーションの説明"},
           "url": "https://x.com/inabakumori/status/950644682698113029"
         }
       ],
@@ -1675,10 +1743,12 @@
       "sources": [
         {
           "label": "作者 Cover 发布帖（既有收录，本轮正文访问受限）",
+          "labelTranslations": {"en": "Artist’s archived cover release post (text access was limited during verification)", "ja": "収録済みのカバー公開投稿（確認時は本文へのアクセスに制限あり）"},
           "url": "https://x.com/inabakumori/status/1110154553138118656"
         },
         {
           "label": "煮ル果実官方原曲",
+          "labelTranslations": {"en": "Official original song by 煮ル果実", "ja": "煮ル果実による公式の原曲"},
           "url": "https://www.nicovideo.jp/watch/sm33974546"
         }
       ],
@@ -1738,6 +1808,7 @@
       "sources": [
         {
           "label": "作者官方 SoundCloud",
+          "labelTranslations": {"en": "Artist’s official SoundCloud", "ja": "作者の公式SoundCloud"},
           "url": "https://soundcloud.com/inabakumori/senihitokukaku"
         }
       ],
@@ -1787,6 +1858,7 @@
       "sources": [
         {
           "label": "X @inabakumori（发布帖）",
+          "labelTranslations": {"en": "X @inabakumori (release post)", "ja": "X @inabakumori（公開の投稿）"},
           "url": "https://x.com/inabakumori/status/1106494030911660032"
         }
       ],
@@ -1823,6 +1895,7 @@
         "ja": "無色透名祭3 の公式 niconico 公開日時（日本時間 2025-11-21 19:00）。YouTube 転載の投稿日は使いません。"
       },
       "vocal": "星尘Infinity",
+      "vocalTranslations": {"zh": "星尘Infinity", "en": "Stardust Infinity", "ja": "星塵Infinity"},
       "credits": [],
       "unverified": [
         "music",
@@ -1833,6 +1906,7 @@
       "sources": [
         {
           "label": "無色透名祭3 niconico",
+          "labelTranslations": {"en": "無色透名祭3 on niconico", "ja": "無色透名祭3（ニコニコ動画）"},
           "url": "https://www.nicovideo.jp/watch/so45521725"
         }
       ],

@@ -98,8 +98,9 @@ await mkdir(output(`dist/${englishComicsFolder}`), { recursive: true });
 const comicIds = new Set();
 const comicIndex = [];
 const comicStrips = [];
-for (const { id, width, height, english = { width, height } } of comics) {
+for (const { id, width, height, english = { width, height }, englishNote } of comics) {
   if (typeof id !== "string" || !/^[0-9]{2,4}$/u.test(id) || comicIds.has(id) ||
+      (englishNote !== undefined && (typeof englishNote !== "string" || !englishNote.trim())) ||
       ![width, height, english?.width, english?.height].every(size => Number.isSafeInteger(size) && size > 0)) {
     throw new Error("Invalid or duplicate entry in data/nknk-comics.json");
   }
@@ -120,7 +121,7 @@ for (const { id, width, height, english = { width, height } } of comics) {
 <picture>
 <source data-comic-english media="not all" srcset="${translated}" width="${english.width}" height="${english.height}"/>
 <img src="${image}" lang="ja" alt="ぬくぬくにぎりめしの漫画 (${id})" data-alt-en="NKNK comic ${id}, English translation" width="${width}" height="${height}" decoding="async"${comicStrips.length ? ' loading="lazy"' : ""}/>
-</picture>
+</picture>${englishNote ? `\n<p class="comic-translation-note" lang="en">${escape(englishNote)}</p>` : ""}
 </section>`);
 }
 let comicsHtml = await readFile(source("nknk-comics.html"), "utf8");

@@ -93,7 +93,7 @@ CI 的联网记录校验只在 `push` 到 `refs/heads/main` 时执行。PR、其
 - 网页图标（favicon / 主屏图标）：改 `index.html` 和 `site.webmanifest`，**整组一起 +1**（`?v=3` → `?v=4`），主屏图标最"粘"，整组更新最省心。
 - 只改文字、样式、脚本则不用管：构建时会自动给它们算出新的 `?v=` 指纹。
 
-NKNK 四格漫画的两版图片使用同一编号。`data/nknk-comics.json` 记录各张的宽高，英文图尺寸不同才需要 `english` 字段。英文界面选择 `images/nknk-comics-en/` 中对应的 WebP，中文和日文界面使用日文原图。构建逐张核对两版文件，英文图单独使用 8 MiB 发布预算，档案页与其余公开产物仍分别使用 20 MiB 与 12 MiB 预算。
+NKNK 四格漫画的两版图片使用同一编号。`data/nknk-comics.json` 记录各张的宽高，英文图尺寸不同才需要 `english` 字段。英文界面选择 `images/nknk-comics-en/` 中对应的 WebP，有 `englishNote` 的漫画会在图下显示英文勘误。中文和日文界面使用日文原图。构建逐张核对两版文件，英文图单独使用 8 MiB 发布预算，档案页与其余公开产物仍分别使用 20 MiB 与 12 MiB 预算。
 
 ## 构建产物里的隐藏文件
 

@@ -128,6 +128,17 @@
   box-shadow: 0 2px 9px rgba(0, 0, 0, 0.13);
 }
 
+.comic-translation-note {
+  margin: 10px auto 0;
+  max-width: 65ch;
+  color: var(--muted);
+  font-size: var(--type-size-small);
+}
+
+html:not(:lang(en)) .comic-translation-note {
+  display: none;
+}
+
 @media (min-width: 761px) {
   .comics-layout {
     grid-template-columns: minmax(14rem, 16.5rem) minmax(0, 1fr);

@@ -164,7 +164,9 @@ test("field sources point to recorded evidence and correction links include the 
   const list = songs(), details = data().songs;
   const song = list.find(item => item.youtube.endsWith("FRFgNWBAa8k"));
   const page = renderSongPage(song, 0, { details: details.FRFgNWBAa8k, linked: [], renderPost: () => "", contactAddress: "contact@example.org" });
-  assert.match(page, /Real Sound（作者本人专访）/u);
+  const interview = 'data-zh="Real Sound（作者本人专访）" data-en="Real Sound interview with the artist" data-ja="Real Sound（作者本人へのインタビュー）"';
+  assert.equal(page.split(interview).length - 1, 2, "the vocal field and the page bibliography both localize the interview link");
+  assert.match(page, /data-en="Kaai Yuki, joined by MEIKA Hime in the chorus" data-ja="歌愛ユキ（サビでは鳴花ヒメも参加）"/u);
   assert.match(page, /该项来源待逐项对应/u);
   assert.match(page, /mailto:contact@example\.org\?subject=Song%20archive%20feedback/u);
   assert.match(page, /Video%20ID%3A%20FRFgNWBAa8k/u);
@@ -273,6 +275,7 @@ test("unofficial vocal records are labelled, link their reference pages and neve
   assert.match(kagaribi, /<span lang="ja">歌愛ユキ<\/span> <span class="song-unofficial" data-zh="非官方记载" data-en="Unofficial record" data-ja="非公式の記載">非官方记载<\/span>/u);
   assert.match(kagaribi, /href="https:\/\/vocadb\.net\/S\/341483" target="_blank" rel="noopener noreferrer"/u);
   assert.match(kagaribi, /href="https:\/\/music\.163\.com\/song\?id=1858071864" target="_blank" rel="noopener noreferrer"/u);
+  assert.match(kagaribi, /data-en="NetEase Cloud Music \(release details\)" data-ja="NetEase Cloud Music（リリース情報）"/u);
   assert.match(kagaribi, /官方来源未确认/u);
   assert.doesNotMatch(kagaribi, /song-unverified|该项来源待逐项对应|>来源：</u, "an unofficial record is neither a blank nor a verified field with official sources");
   assert.match(vocalRow("e5d-DvD55OI"), /vocadb\.net\/S\/258423[\s\S]*w\.atwiki\.jp\/hmiku\/pages\/62974\.html/u);

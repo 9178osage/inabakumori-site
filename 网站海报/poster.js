@@ -3,6 +3,8 @@ const READINGS = [55, 107, 6122];
 
 const COPY = {
   zh: {
+    pageTitle: "气象观测站 · 海报",
+    languageLabel: "语言",
     obs: "REPORT 001 / 003 · ZH",
     title: ["气象观测站"],
     tagline: "在声音与线条之间，记录新的消息。",
@@ -20,6 +22,8 @@ const COPY = {
     scan: "扫码进入观测站",
   },
   en: {
+    pageTitle: "Weather Observation Station · Poster",
+    languageLabel: "Language",
     obs: "REPORT 002 / 003 · EN",
     title: ["WEATHER", "OBSERVATION", "STATION"],
     tagline: "New signals, between sound and line.",
@@ -37,6 +41,8 @@ const COPY = {
     scan: "Scan to visit",
   },
   ja: {
+    pageTitle: "気象観測所 · ポスター",
+    languageLabel: "言語",
     obs: "REPORT 003 / 003 · JA",
     title: ["気象観測所"],
     tagline: "音と線のあいだで、新しい知らせを記録する。",
@@ -58,7 +64,9 @@ const rawLang = new URLSearchParams(location.search).get("lang");
 const lang = ["zh", "en", "ja"].includes(rawLang) ? rawLang : "zh";
 const c = COPY[lang];
 document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+document.title = c.pageTitle;
 const $ = id => document.getElementById(id);
+$("langs").setAttribute("aria-label", c.languageLabel);
 const element = (tag, className, text) => {
   const node = document.createElement(tag);
   if (className) node.className = className;

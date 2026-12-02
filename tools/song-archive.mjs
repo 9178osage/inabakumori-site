@@ -72,6 +72,9 @@ const UNOFFICIAL_SOURCE_URLS = [
   /^https:\/\/music\.163\.com\/song\?id=\d+$/u
 ];
 const unofficialSourceUrl = value => typeof value === "string" && UNOFFICIAL_SOURCE_URLS.some(pattern => pattern.test(value));
+const hasTranslations = (copy, languages) => copy && languages.every(language => typeof copy[language] === "string" && copy[language].trim());
+const validSourceLabel = source => typeof source.label === "string" && source.label.trim()
+  && (source.labelTranslations === undefined || hasTranslations(source.labelTranslations, ["en", "ja"]));
 
 export function validateSongDetails(data, songs) {
   assert.equal(data?.version, 1, "Unsupported song archive data");
@@ -85,15 +88,18 @@ export function validateSongDetails(data, songs) {
       const record = entry.unofficialVocal;
       assert.ok(entry.vocal == null, `An official vocal replaces the unofficial record for ${id}`);
       assert.ok(record && typeof record.name === "string" && record.name.trim(), `Invalid unofficial vocal for ${id}`);
-      assert.ok(Array.isArray(record.sources) && record.sources.length && record.sources.every(source => typeof source.label === "string" && source.label.trim() && unofficialSourceUrl(source.url)), `Invalid unofficial vocal sources for ${id}`);
+      assert.ok(Array.isArray(record.sources) && record.sources.length && record.sources.every(source => validSourceLabel(source) && unofficialSourceUrl(source.url)), `Invalid unofficial vocal sources for ${id}`);
     }
-    for (const field of ["releaseNote", "creditNote", "videoNote"]) if (entry[field] !== undefined) {
-      assert.ok(entry[field] && ["zh", "en", "ja"].every(language => typeof entry[field][language] === "string" && entry[field][language].trim()), `Invalid ${field} for ${id}`);
+    for (const field of ["releaseNote", "creditNote", "videoNote", "vocalTranslations"]) if (entry[field] !== undefined) {
+      assert.ok(hasTranslations(entry[field], ["zh", "en", "ja"]), `Invalid ${field} for ${id}`);
     }
     assert.ok(entry.videoKind === undefined || ["official", "topic", "reupload", "medley"].includes(entry.videoKind), `Invalid video kind for ${id}`);
     assert.ok(Array.isArray(entry.credits) && entry.credits.every(credit => Object.hasOwn(ROLES, credit.role) && typeof credit.name === "string" && credit.name), `Invalid credits for ${id}`);
-    for (const credit of entry.credits) if (credit.url) assert.match(credit.url, /^https:\/\/x\.com\/[A-Za-z0-9_]{1,15}$/u, `Invalid credit link for ${id}`);
-    assert.ok(Array.isArray(entry.sources) && entry.sources.length && entry.sources.every(source => typeof source.label === "string" && source.label.trim() && sourceUrl(source.url)), `Every verified song needs an official source: ${id}`);
+    for (const credit of entry.credits) {
+      if (credit.url) assert.match(credit.url, /^https:\/\/x\.com\/[A-Za-z0-9_]{1,15}$/u, `Invalid credit link for ${id}`);
+      if (credit.nameTranslations !== undefined) assert.ok(hasTranslations(credit.nameTranslations, ["zh", "en", "ja"]), `Invalid credit name translations for ${id}`);
+    }
+    assert.ok(Array.isArray(entry.sources) && entry.sources.length && entry.sources.every(source => validSourceLabel(source) && sourceUrl(source.url)), `Every verified song needs an official source: ${id}`);
     if (entry.fieldSources !== undefined) {
       assert.ok(entry.fieldSources && typeof entry.fieldSources === "object" && !Array.isArray(entry.fieldSources), `Invalid field sources for ${id}`);
       for (const [field, labels] of Object.entries(entry.fieldSources)) {
@@ -169,6 +175,16 @@ const UNVERIFIED = tri("span", ["未核对", "Unverified", "未確認"], ' class
 const UNOFFICIAL = tri("span", ["非官方记载", "Unofficial record", "非公式の記載"], ' class="song-unofficial"');
 const row = (label, value) => `<div class="song-fact"><dt>${tri("span", label)}</dt><dd>${value}</dd></div>`;
 
+function sourceLink(source) {
+  const copy = source.labelTranslations;
+  const label = copy ? tri("span", [source.label, copy.en, copy.ja]) : escape(source.label);
+  return `<a href="${escape(source.url)}" target="_blank" rel="noopener noreferrer">${label} <span aria-hidden="true">↗</span></a>`;
+}
+
+function creditName(name, copy) {
+  return copy ? tri("span", [copy.zh, copy.en, copy.ja]) : `<span lang="ja">${escape(name)}</span>`;
+}
+
 export function renderSongPage(song, index, { details, linked, renderPost, contactAddress }) {
   const id = youtubeId(song.youtube);
   const album = ALBUMS[song.album];
@@ -179,7 +195,7 @@ export function renderSongPage(song, index, { details, linked, renderPost, conta
     const labels = details.fieldSources?.[field] ?? [];
     if (!labels.length) return tri("small", ["该项来源待逐项对应", "Field source not yet mapped", "項目別の出典は未整理"], ' class="song-fact-note"');
     const links = labels.map(label => details.sources.find(source => source.label === label)).filter(Boolean)
-      .map(source => `<a href="${escape(source.url)}" target="_blank" rel="noopener noreferrer">${escape(source.label)} ↗</a>`).join(" · ");
+      .map(sourceLink).join(" · ");
     return `<small class="song-fact-note">${tri("span", ["来源：", "Source: ", "出典："])}${links}</small>`;
   };
   const releaseValue = (details?.releasedAt
@@ -189,14 +205,17 @@ export function renderSongPage(song, index, { details, linked, renderPost, conta
     ? `<span lang="ja">${escape(album.name)}</span> ${tri("span", album.kind, ' class="song-fact-note"')}${verified && details.albumRelease ? ` <span class="song-fact-note">${escape(details.albumRelease)}</span>` : ""}`
     : tri("span", ["单曲 / 其他", "Single / other", "シングル・その他"]);
   const unofficialVocal = details?.unofficialVocal;
-  const unofficialLinks = unofficialVocal?.sources.map(source => `<a href="${escape(source.url)}" target="_blank" rel="noopener noreferrer">${escape(source.label)} <span aria-hidden="true">↗</span></a>`).join(" · ");
-  const vocalValue = details?.vocal ? `<span lang="ja">${escape(details.vocal)}</span>${fieldSource("vocal")}`
-    : unofficialVocal ? `<span lang="ja">${escape(unofficialVocal.name)}</span> ${UNOFFICIAL}<small class="song-fact-note">${tri("span", ["官方来源未确认。参考：", "Not confirmed by official sources. Reference: ", "公式の出典では未確認。参考："])}${unofficialLinks}</small>`
+  const unofficialLinks = unofficialVocal?.sources.map(sourceLink).join(" · ");
+  const vocalValue = details?.vocal ? `${creditName(details.vocal, details.vocalTranslations)}${fieldSource("vocal")}`
+    : unofficialVocal ? `${creditName(unofficialVocal.name)} ${UNOFFICIAL}<small class="song-fact-note">${tri("span", ["官方来源未确认。参考：", "Not confirmed by official sources. Reference: ", "公式の出典では未確認。参考："])}${unofficialLinks}</small>`
     : !verified && song.singers.length ? `${escape(song.singers.join(" / "))} ${tri("span", ["站内歌曲表", "this site’s song list", "サイト楽曲表"], ' class="song-fact-note"')}` : `<span>—</span> ${UNVERIFIED}`;
   const creditRows = Object.entries(ROLES).filter(([role]) => ["illustration", "animation", "movie"].includes(role) || details?.unverified.includes(role) || details?.credits.some(credit => credit.role === role)).map(([role, label]) => {
     const credit = details?.credits.filter(entry => entry.role === role) ?? [];
     const value = credit.length
-      ? credit.map(entry => entry.url ? `<a href="${escape(entry.url)}" target="_blank" rel="noopener noreferrer" lang="ja">${escape(entry.name)} <span aria-hidden="true">↗</span></a>` : `<span lang="ja">${escape(entry.name)}</span>`).join(" / ") + fieldSource(role)
+      ? credit.map(entry => {
+        const name = creditName(entry.name, entry.nameTranslations);
+        return entry.url ? `<a href="${escape(entry.url)}" target="_blank" rel="noopener noreferrer">${name} <span aria-hidden="true">↗</span></a>` : name;
+      }).join(" / ") + fieldSource(role)
       : `<span>—</span> ${UNVERIFIED}`;
     return row(label, value);
   }).join("");
@@ -207,7 +226,7 @@ export function renderSongPage(song, index, { details, linked, renderPost, conta
   const facts = `<dl class="song-facts">${row(["发布日期", "Released", "公開日"], releaseValue)}${row(["收录", "Album", "収録"], albumValue)}${row(["演唱", "Vocal", "ボーカル"], vocalValue)}${row(videoLabel, `<a href="${escape(`https://www.youtube.com/watch?v=${id}`)}" target="_blank" rel="noopener noreferrer">YouTube <span aria-hidden="true">↗</span></a>${videoNote}`)}${creditRows}</dl>`;
   const creditNote = details?.creditNote ? tri("p", [details.creditNote.zh, details.creditNote.en, details.creditNote.ja], ' class="song-sources"') : "";
   const sources = verified
-    ? `<p class="song-sources">${tri("span", [`核对于 ${details.checkedAt}，来源：`, `Checked ${details.checkedAt}. Sources: `, `${details.checkedAt} 確認。出典：`])}${details.sources.map(source => `<a href="${escape(source.url)}" target="_blank" rel="noopener noreferrer">${escape(source.label)} <span aria-hidden="true">↗</span></a>`).join(" · ")}</p>`
+    ? `<p class="song-sources">${tri("span", [`核对于 ${details.checkedAt}，来源：`, `Checked ${details.checkedAt}. Sources: `, `${details.checkedAt} 確認。出典：`])}${details.sources.map(sourceLink).join(" · ")}</p>`
     : tri("p", ["这首歌尚未逐项核对官方资料：标为“未核对”的栏目暂时留空，演唱来自本站歌曲表。", "This song has not been checked field by field yet: “Unverified” fields stay blank, and the vocal comes from this site’s song list.", "この曲は公式情報をまだ項目ごとに確認していません。「未確認」の欄は空欄で、ボーカルはサイトの楽曲表によるものです。"], ' class="song-sources"');
   const feedbackSubject = encodeURIComponent(`Song archive feedback: ${song.title}`);
   const feedbackBody = encodeURIComponent(`Song / 曲名: ${song.title}\nVideo ID: ${id}\n\nField / 待核对项目:\nCorrection / 建议修改:\nSource / 参考来源:\n`);

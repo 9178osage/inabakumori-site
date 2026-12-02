@@ -19,6 +19,7 @@ class Element {
   set innerHTML(_) { throw new Error("HTML injection sink used"); }
   set textContent(text) { this.children = [String(text)]; }
   get textContent() { return this.children.map(child => typeof child === "string" ? child : child.textContent).join(""); }
+  setAttribute(name, value) { this[name] = value; }
   append(...children) { this.children.push(...children); }
 }
 
@@ -53,6 +54,8 @@ test("poster renders all languages and defaults unsupported or prototype names t
   ]) {
     const { nodes, document, langs } = render(query);
     assert.equal(document.documentElement.lang, lang, query);
+    assert.equal(document.title, { "zh-CN": "气象观测站 · 海报", en: "Weather Observation Station · Poster", ja: "気象観測所 · ポスター" }[lang], query);
+    assert.equal(nodes.get("langs")["aria-label"], { "zh-CN": "语言", en: "Language", ja: "言語" }[lang], query);
     assert.equal(nodes.get("title").textContent, heading, query);
     assert.equal(nodes.get("reads").children.length, 3);
     assert.equal(nodes.get("menu").children.length, 6);
