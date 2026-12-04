@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "count": 6122,
+  "count": 6123,
   "coverage": [
     {
       "creator": "inabakumori",
@@ -8,21 +8,21 @@
       "completeness": "partial",
       "note": "已收录全部原创帖与引用帖（回溯至最早一条），以及部分回复和自回复串；回复与转发尚未完成核对。 All original and quote posts back to the earliest one are collected, plus some replies/self-replies; replies and reposts remain incomplete.",
       "interruptedReason": "更早原创帖已于 2026-10-19 回溯完成；回复与转发仍未完整核对。 Earlier original posts were backfilled on 2026-10-19; replies and reposts are still not fully checked.",
-      "profilePostCount": 4068,
+      "profilePostCount": 4069,
       "scannedTabs": [
         "posts"
       ],
       "scannedRanges": [
         {
           "from": "2015-12-16T07:54:05.000Z",
-          "to": "2026-12-02T13:35:47.875Z",
+          "to": "2026-12-04T13:30:08.906Z",
           "status": "scanned"
         }
       ],
-      "count": 2578,
+      "count": 2579,
       "oldestAt": "2015-12-16T07:54:05.000Z",
-      "newestAt": "2026-11-30T08:32:39.000Z",
-      "lastCollectedAt": "2026-12-02T13:35:47.875Z"
+      "newestAt": "2026-12-04T09:24:20.000Z",
+      "lastCollectedAt": "2026-12-04T13:30:08.906Z"
     },
     {
       "creator": "nknk",
@@ -30,14 +30,14 @@
       "completeness": "partial",
       "note": "已收录全部原创帖与引用帖（回溯至最早一条），以及部分回复和自回复串；回复与转发尚未完成核对。 All original and quote posts back to the earliest one are collected, plus some replies/self-replies; replies and reposts remain incomplete.",
       "interruptedReason": "更早原创帖已于 2026-10-19 回溯完成；回复与转发仍未完整核对。 Earlier original posts were backfilled on 2026-10-19; replies and reposts are still not fully checked.",
-      "profilePostCount": 5969,
+      "profilePostCount": 5970,
       "scannedTabs": [
         "posts"
       ],
       "scannedRanges": [
         {
           "from": "2017-07-08T04:57:47.000Z",
-          "to": "2026-12-02T13:35:47.875Z",
+          "to": "2026-12-04T13:30:08.906Z",
           "status": "scanned"
         }
       ],
@@ -49,19 +49,19 @@
   ],
   "shards": [
     {
-      "file": "posts-8c951615319e9903a7d9ae8fb9b2666d0c6e415f1d19076111b8d9531ef1ed93.json",
+      "file": "posts-41b689fbe6396c76599a2a0e83c540f218c2d42386276067a7710f75ed4b96e9.json",
       "count": 204,
-      "sha256": "8c951615319e9903a7d9ae8fb9b2666d0c6e415f1d19076111b8d9531ef1ed93"
+      "sha256": "41b689fbe6396c76599a2a0e83c540f218c2d42386276067a7710f75ed4b96e9"
     },
     {
-      "file": "posts-4a91b0a3f57b4df45e2c82969be034b0b9d31830d403481b676dee5c440858e1.json",
+      "file": "posts-6b92808cc79105c9967ad2f49d91d72885172ab87e37dcf3707e95d1e1734815.json",
       "count": 208,
-      "sha256": "4a91b0a3f57b4df45e2c82969be034b0b9d31830d403481b676dee5c440858e1"
+      "sha256": "6b92808cc79105c9967ad2f49d91d72885172ab87e37dcf3707e95d1e1734815"
     },
     {
-      "file": "posts-cc268c908ce5cd17d585175ba06d6c7f6c97d3b18ac14122fc68ada90f438695.json",
-      "count": 222,
-      "sha256": "cc268c908ce5cd17d585175ba06d6c7f6c97d3b18ac14122fc68ada90f438695"
+      "file": "posts-68b9258484e7e56681a67196b81f73bcd72d826520811f9320ed6acd96687ac3.json",
+      "count": 223,
+      "sha256": "68b9258484e7e56681a67196b81f73bcd72d826520811f9320ed6acd96687ac3"
     },
     {
       "file": "posts-0d74161ea97677fa618f193313414f4d9290d0a8233c09529557ae8958ff0db3.json",

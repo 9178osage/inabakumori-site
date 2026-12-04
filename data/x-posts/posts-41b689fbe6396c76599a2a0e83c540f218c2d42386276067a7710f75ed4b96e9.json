@@ -2,6 +2,22 @@
   "version": 1,
   "items": [
     {
+      "creator": "inabakumori",
+      "handle": "inabakumori",
+      "id": "2128782445227241482",
+      "url": "https://x.com/inabakumori/status/2128782445227241482",
+      "text": "めでたい！！！！",
+      "translated": false,
+      "publishedAt": "2026-12-04T09:24:20.000Z",
+      "collectedAt": "2026-12-04T13:30:08.906Z",
+      "hasVideo": false,
+      "links": [],
+      "media": [],
+      "relatedUrls": [
+        "https://x.com/ahsoft/status/2128686491211849736"
+      ]
+    },
+    {
       "creator": "nknk",
       "handle": "NKNK_NGRMS",
       "id": "2127326041589043495",
@@ -3415,22 +3431,6 @@
       "links": [],
       "media": [],
       "relatedUrls": []
-    },
-    {
-      "creator": "nknk",
-      "handle": "NKNK_NGRMS",
-      "id": "1717513693070844192",
-      "url": "https://x.com/NKNK_NGRMS/status/1717513693070844192",
-      "text": "ジャケットイラスト描かせて頂きました~📱🎧",
-      "translated": false,
-      "publishedAt": "2023-10-26T12:09:08.000Z",
-      "collectedAt": "2026-10-18T18:36:00.000Z",
-      "hasVideo": false,
-      "links": [],
-      "media": [],
-      "relatedUrls": [
-        "https://x.com/i/status/1717508308742156363"
-      ]
     }
   ]
 }
