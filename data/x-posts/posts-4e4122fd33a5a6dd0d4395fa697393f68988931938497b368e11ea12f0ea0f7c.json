@@ -2,6 +2,55 @@
   "version": 1,
   "items": [
     {
+      "creator": "inabakumori",
+      "handle": "inabakumori",
+      "id": "1326110805427810304",
+      "url": "https://x.com/inabakumori/status/1326110805427810304",
+      "text": "推しのYouTuber\nCABVIEW: Live chat and Stream from the Bergen Line in Norway youtu.be/ZHgXfhiDIIM @YouTubeより",
+      "translated": false,
+      "publishedAt": "2020-11-10T10:33:48.000Z",
+      "collectedAt": "2026-10-18T18:36:00.000Z",
+      "hasVideo": false,
+      "links": [
+        {
+          "label": "youtu.be/ZHgXfhiDIIM",
+          "url": "https://youtu.be/ZHgXfhiDIIM"
+        }
+      ],
+      "media": [],
+      "relatedUrls": []
+    },
+    {
+      "creator": "nknk",
+      "handle": "NKNK_NGRMS",
+      "id": "1325281233723555842",
+      "url": "https://x.com/NKNK_NGRMS/status/1325281233723555842",
+      "text": "変な語尾みたいになったモチな",
+      "translated": false,
+      "publishedAt": "2020-11-08T03:37:23.000Z",
+      "collectedAt": "2026-10-19T17:08:00.000Z",
+      "hasVideo": false,
+      "links": [],
+      "media": [],
+      "relatedUrls": []
+    },
+    {
+      "creator": "nknk",
+      "handle": "NKNK_NGRMS",
+      "id": "1325035991308984320",
+      "url": "https://x.com/NKNK_NGRMS/status/1325035991308984320",
+      "text": "楽曲イラスト提供致しました！\n是非見て聴いてください〜🖖🃏",
+      "translated": false,
+      "publishedAt": "2020-11-07T11:22:52.000Z",
+      "collectedAt": "2026-10-19T17:08:00.000Z",
+      "hasVideo": false,
+      "links": [],
+      "media": [],
+      "relatedUrls": [
+        "https://x.com/shisyamo_555/status/1325033107456626689"
+      ]
+    },
+    {
       "creator": "nknk",
       "handle": "NKNK_NGRMS",
       "id": "1324559807987134465",
@@ -3496,48 +3545,6 @@
       "text": "照り焼きサンド買おうとしたのに間違えていちごサンド買ってた（これは嬉しいことではない）",
       "translated": false,
       "publishedAt": "2020-07-14T01:14:46.000Z",
-      "collectedAt": "2026-10-19T17:08:00.000Z",
-      "hasVideo": false,
-      "links": [],
-      "media": [],
-      "relatedUrls": []
-    },
-    {
-      "creator": "nknk",
-      "handle": "NKNK_NGRMS",
-      "id": "1282845723306848256",
-      "url": "https://x.com/NKNK_NGRMS/status/1282845723306848256",
-      "text": "嬉しいことがあって嬉しい",
-      "translated": false,
-      "publishedAt": "2020-07-14T01:13:49.000Z",
-      "collectedAt": "2026-10-19T17:08:00.000Z",
-      "hasVideo": false,
-      "links": [],
-      "media": [],
-      "relatedUrls": []
-    },
-    {
-      "creator": "nknk",
-      "handle": "NKNK_NGRMS",
-      "id": "1282645004087775232",
-      "url": "https://x.com/NKNK_NGRMS/status/1282645004087775232",
-      "text": "6回くらい解体された",
-      "translated": false,
-      "publishedAt": "2020-07-13T11:56:14.000Z",
-      "collectedAt": "2026-10-19T17:08:00.000Z",
-      "hasVideo": false,
-      "links": [],
-      "media": [],
-      "relatedUrls": []
-    },
-    {
-      "creator": "nknk",
-      "handle": "NKNK_NGRMS",
-      "id": "1282644910089240576",
-      "url": "https://x.com/NKNK_NGRMS/status/1282644910089240576",
-      "text": "今日はマグロ解体ショーに出演して辛かった",
-      "translated": false,
-      "publishedAt": "2020-07-13T11:55:51.000Z",
       "collectedAt": "2026-10-19T17:08:00.000Z",
       "hasVideo": false,
       "links": [],

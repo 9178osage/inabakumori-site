@@ -1,5 +1,5 @@
 // Offline snapshot. The poster test checks these readings against the site data.
-const READINGS = [55, 107, 6123];
+const READINGS = [55, 107, 6125];
 
 const COPY = {
   zh: {

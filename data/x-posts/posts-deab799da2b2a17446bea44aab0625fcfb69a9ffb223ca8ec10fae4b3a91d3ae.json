@@ -4,6 +4,36 @@
     {
       "creator": "nknk",
       "handle": "NKNK_NGRMS",
+      "id": "1609057700926873601",
+      "url": "https://x.com/NKNK_NGRMS/status/1609057700926873601",
+      "text": "💪",
+      "translated": false,
+      "publishedAt": "2022-12-31T05:23:45.000Z",
+      "collectedAt": "2026-10-18T18:36:00.000Z",
+      "hasVideo": false,
+      "links": [],
+      "media": [],
+      "relatedUrls": [
+        "https://x.com/inabakumori/status/1609056782768570368"
+      ]
+    },
+    {
+      "creator": "inabakumori",
+      "handle": "inabakumori",
+      "id": "1609056782768570368",
+      "url": "https://x.com/inabakumori/status/1609056782768570368",
+      "text": "2022年曲まとめ\n今年もたくさん聴いてくれてありがとうございました\n\n絵　ぬくぬくにぎりめし @NKNK_NGRMS",
+      "translated": false,
+      "publishedAt": "2022-12-31T05:20:06.000Z",
+      "collectedAt": "2026-10-18T18:36:00.000Z",
+      "hasVideo": true,
+      "links": [],
+      "media": [],
+      "relatedUrls": []
+    },
+    {
+      "creator": "nknk",
+      "handle": "NKNK_NGRMS",
       "id": "1608835513850662913",
       "url": "https://x.com/NKNK_NGRMS/status/1608835513850662913",
       "text": "2022年もがんばるぞ!",
@@ -3455,25 +3485,6 @@
         {
           "label": "https://\nyuu-miyashita.com",
           "url": "https://t.co/Z01vmZcLjF"
-        }
-      ],
-      "media": [],
-      "relatedUrls": []
-    },
-    {
-      "creator": "inabakumori",
-      "handle": "inabakumori",
-      "id": "1504336923103723530",
-      "url": "https://x.com/inabakumori/status/1504336923103723530",
-      "text": "宮下遊さんへ提供した楽曲『ラストリヴ』が投稿されました\n\nラストリヴ／宮下遊 (Official Video) youtu.be/LqlD2Btv0KI @YouTubeより \n\n歌　宮下遊 様 @miy_yuu\n映像　薬屋 様 @shioc621\n作詞作曲編曲　稲葉曇\n\n宮下遊さん4thアルバム「見つけた扉は」収録曲です\nよろしくおねがいします！",
-      "translated": false,
-      "publishedAt": "2022-03-17T06:00:46.000Z",
-      "collectedAt": "2026-10-18T18:36:00.000Z",
-      "hasVideo": false,
-      "links": [
-        {
-          "label": "youtu.be/LqlD2Btv0KI",
-          "url": "https://youtu.be/LqlD2Btv0KI"
         }
       ],
       "media": [],
