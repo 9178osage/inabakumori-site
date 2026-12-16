@@ -32,6 +32,18 @@ test("intro section includes artist bio and unofficial disclaimer", () => {
   assert.match(html, /href="#intro"/);
 });
 
+test("site footers include a trilingual AI-assistance disclosure", () => {
+  const footer = html.slice(html.indexOf("<footer>"), html.indexOf("</footer>"));
+  assert.match(footer, /class="footer-ai-note"/);
+  assert.match(footer, /借助 AI 辅助完成/);
+  assert.match(footer, /written with AI assistance/i);
+  assert.match(footer, /AI の補助を受けて開発/);
+  const updates = fs.readFileSync(path.join(root, "updates.html"), "utf8");
+  assert.match(updates, /代码由 AI 辅助开发/);
+  assert.match(updates, /Code built with AI assistance/i);
+  assert.match(updates, /コードは AI 補助で制作/);
+});
+
 test("related links are categorized and include known destinations only", () => {
   for (const label of ["音乐", "社交", "资料"]) {
     assert.match(html, new RegExp(`data-zh="${label}"`));
