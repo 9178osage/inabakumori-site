@@ -135,6 +135,8 @@ npm run check:changelog
 
 This is an **unofficial, non-commercial fan project**, not affiliated with Inabakumori, Nukunuku Nigirimeshi, or any official label. All copyrights belong to their respective creators and rights holders. For corrections or removal requests, please use the contact info on the site.
 
+**AI assistance disclosure**: The initial HTML structure was built by hand, and most of the later frontend and backend code was written with AI assistance. Song data, post archives, and translations are curated and maintained by the site owner.
+
 Found a wrong song credit, broken link, bug, or translation issue? Feel free to open an **Issue**.
 
 There is no grand goal behind this site — just a “Weather Observation Station” made out of love for Inabakumori. **If even a few people enjoy it, that is already enough.** ☔ **Long live Inabakumori!**
@@ -275,6 +277,8 @@ npm run check:changelog
 
 这是一个**非官方、非商业粉丝项目**，与稲葉曇、ぬくぬくにぎりめし及任何官方机构无关。站内音乐、MV、插画等版权均归原作者与权利人所有；如需修改、补充署名或删除，请通过站内联系方式联系。
 
+**AI 辅助说明**：本站最初的 HTML 框架由站长手工搭建，后续大部分前后端代码借助 AI 辅助完成；歌曲资料、帖子档案与翻译内容由站长收集整理与维护。
+
 发现歌曲资料有误、链接失效、页面 Bug 或翻译问题，欢迎随时提 **Issue**。
 
 这个网站没有什么宏大的目标，只是因为喜欢稲葉曇，所以做了这座“气象观测站”。**有人愿意点进来看看，就已经很好了。** ☔ **稲葉曇万岁！**
@@ -414,6 +418,8 @@ npm run check:changelog
 ## 免責事項・フィードバック
 
 これは**非公式・非営利のファンプロジェクト**であり、稲葉曇・ぬくぬくにぎりめし・各公式機関とは無関係です。掲載している音楽・MV・イラスト等の権利は各権利者に帰属します。修正や削除のご要望はサイト内の連絡先までご連絡ください。
+
+**AI 利用について**：初期の HTML の枠組みは手動で作成し、その後のフロントエンド・バックエンドのコードの多くは AI の補助を受けて開発しています。楽曲情報や投稿アーカイブ、翻訳の整理・管理は管理人が行っています。
 
 楽曲情報の誤り、リンク切れ、バグ、翻訳の改善案などがあれば、お気軽に **Issue** をお寄せください。
 
