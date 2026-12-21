@@ -6,8 +6,8 @@ const SONGS = [
     "singers": [
       "歌爱雪"
     ],
-    "viewCount": 3089199,
-    "viewsCheckedAt": "2026-12-15"
+    "viewCount": 3095209,
+    "viewsCheckedAt": "2026-12-21"
   },
   {
     "title": "ロストアンブレラ",
@@ -16,8 +16,8 @@ const SONGS = [
     "singers": [
       "歌爱雪"
     ],
-    "viewCount": 102571192,
-    "viewsCheckedAt": "2026-12-15",
+    "viewCount": 102853925,
+    "viewsCheckedAt": "2026-12-21",
     "mobileFeatured": true
   },
   {
@@ -27,8 +27,8 @@ const SONGS = [
     "singers": [
       "歌爱雪"
     ],
-    "viewCount": 1857446,
-    "viewsCheckedAt": "2026-12-15"
+    "viewCount": 1861557,
+    "viewsCheckedAt": "2026-12-21"
   },
   {
     "title": "クーラーガール",
@@ -37,8 +37,8 @@ const SONGS = [
     "singers": [
       "歌爱雪"
     ],
-    "viewCount": 1112851,
-    "viewsCheckedAt": "2026-12-15"
+    "viewCount": 1114714,
+    "viewsCheckedAt": "2026-12-21"
   },
   {
     "title": "ループスピナ",
@@ -47,8 +47,8 @@ const SONGS = [
     "singers": [
       "歌爱雪"
     ],
-    "viewCount": 1939570,
-    "viewsCheckedAt": "2026-12-15"
+    "viewCount": 1944647,
+    "viewsCheckedAt": "2026-12-21"
   },
   {
     "title": "ナミダ電波",
@@ -57,8 +57,8 @@ const SONGS = [
     "singers": [
       "歌爱雪"
     ],
-    "viewCount": 1492329,
-    "viewsCheckedAt": "2026-12-15"
+    "viewCount": 1495539,
+    "viewsCheckedAt": "2026-12-21"
   },
   {
     "title": "ツクリカケノ心象",
@@ -67,8 +67,8 @@ const SONGS = [
     "singers": [
       "歌爱雪"
     ],
-    "viewCount": 1553967,
-    "viewsCheckedAt": "2026-12-15"
+    "viewCount": 1557332,
+    "viewsCheckedAt": "2026-12-21"
   },
   {
     "title": "浮遊月光街",
@@ -77,8 +77,8 @@ const SONGS = [
     "singers": [
       "歌爱雪"
     ],
-    "viewCount": 3186337,
-    "viewsCheckedAt": "2026-12-15"
+    "viewCount": 3192066,
+    "viewsCheckedAt": "2026-12-21"
   },
   {
     "title": "絶体暗星",
@@ -87,16 +87,16 @@ const SONGS = [
     "singers": [
       "歌爱雪"
     ],
-    "viewCount": 1219283,
-    "viewsCheckedAt": "2026-12-15"
+    "viewCount": 1224650,
+    "viewsCheckedAt": "2026-12-21"
   },
   {
     "title": "渦巻ハナビ",
     "youtube": "https://youtu.be/e5d-DvD55OI",
     "album": "ANTICYCLONE",
     "singers": [],
-    "viewCount": 1186108,
-    "viewsCheckedAt": "2026-12-15"
+    "viewCount": 1189877,
+    "viewsCheckedAt": "2026-12-21"
   },
   {
     "title": "うつしあそび",
@@ -105,8 +105,8 @@ const SONGS = [
     "singers": [
       "歌爱雪"
     ],
-    "viewCount": 1330052,
-    "viewsCheckedAt": "2026-12-15"
+    "viewCount": 1332460,
+    "viewsCheckedAt": "2026-12-21"
   },
   {
     "title": "さかさま少女感",
@@ -115,8 +115,8 @@ const SONGS = [
     "singers": [
       "歌爱雪"
     ],
-    "viewCount": 842810,
-    "viewsCheckedAt": "2026-12-15"
+    "viewCount": 845850,
+    "viewsCheckedAt": "2026-12-21"
   },
   {
     "title": "ノンユース",
@@ -126,8 +126,8 @@ const SONGS = [
       "歌爱雪",
       "初音未来"
     ],
-    "viewCount": 4956668,
-    "viewsCheckedAt": "2026-12-15"
+    "viewCount": 4966172,
+    "viewsCheckedAt": "2026-12-21"
   },
   {
     "title": "秘密音楽",
@@ -136,8 +136,8 @@ const SONGS = [
     "singers": [
       "歌爱雪"
     ],
-    "viewCount": 1260065,
-    "viewsCheckedAt": "2026-12-15"
+    "viewCount": 1262146,
+    "viewsCheckedAt": "2026-12-21"
   },
   {
     "title": "ひみつの小学生",
@@ -146,8 +146,8 @@ const SONGS = [
     "singers": [
       "歌爱雪"
     ],
-    "viewCount": 5352183,
-    "viewsCheckedAt": "2026-12-15"
+    "viewCount": 5361297,
+    "viewsCheckedAt": "2026-12-21"
   },
   {
     "title": "ハローマリーナ",
@@ -157,8 +157,8 @@ const SONGS = [
       "歌爱雪",
       "初音未来"
     ],
-    "viewCount": 4533823,
-    "viewsCheckedAt": "2026-12-15"
+    "viewCount": 4544179,
+    "viewsCheckedAt": "2026-12-21"
   },
   {
     "title": "レイニーブーツ",
@@ -167,8 +167,8 @@ const SONGS = [
     "singers": [
       "歌爱雪"
     ],
-    "viewCount": 10095964,
-    "viewsCheckedAt": "2026-12-15",
+    "viewCount": 10114604,
+    "viewsCheckedAt": "2026-12-21",
     "mobileFeatured": true
   },
   {
@@ -178,8 +178,8 @@ const SONGS = [
     "singers": [
       "歌爱雪"
     ],
-    "viewCount": 109933315,
-    "viewsCheckedAt": "2026-12-15",
+    "viewCount": 110321871,
+    "viewsCheckedAt": "2026-12-21",
     "mobileFeatured": true
   },
   {
@@ -189,8 +189,8 @@ const SONGS = [
     "singers": [
       "弦卷真纪"
     ],
-    "viewCount": 11887509,
-    "viewsCheckedAt": "2026-12-15"
+    "viewCount": 11906426,
+    "viewsCheckedAt": "2026-12-21"
   },
   {
     "title": "カゼマチグサ (album ver.)",
@@ -200,8 +200,8 @@ const SONGS = [
       "歌爱雪",
       "鸣花Hime"
     ],
-    "viewCount": 3144,
-    "viewsCheckedAt": "2026-12-15"
+    "viewCount": 3187,
+    "viewsCheckedAt": "2026-12-21"
   },
   {
     "title": "レーダー",
@@ -210,8 +210,8 @@ const SONGS = [
     "singers": [
       "歌爱雪"
     ],
-    "viewCount": 565453,
-    "viewsCheckedAt": "2026-12-15"
+    "viewCount": 567559,
+    "viewsCheckedAt": "2026-12-21"
   },
   {
     "title": "かたむすび",
@@ -220,8 +220,8 @@ const SONGS = [
     "singers": [
       "歌爱雪"
     ],
-    "viewCount": 739617,
-    "viewsCheckedAt": "2026-12-15"
+    "viewCount": 742782,
+    "viewsCheckedAt": "2026-12-21"
   },
   {
     "title": "天泣",
@@ -230,8 +230,8 @@ const SONGS = [
     "singers": [
       "歌爱雪"
     ],
-    "viewCount": 819681,
-    "viewsCheckedAt": "2026-12-15"
+    "viewCount": 824498,
+    "viewsCheckedAt": "2026-12-21"
   },
   {
     "title": "ポストシェルター",
@@ -240,8 +240,8 @@ const SONGS = [
     "singers": [
       "弦卷真纪"
     ],
-    "viewCount": 3242109,
-    "viewsCheckedAt": "2026-12-15"
+    "viewCount": 3248127,
+    "viewsCheckedAt": "2026-12-21"
   },
   {
     "title": "きみに回帰線",
@@ -250,8 +250,8 @@ const SONGS = [
     "singers": [
       "歌爱雪"
     ],
-    "viewCount": 9025425,
-    "viewsCheckedAt": "2026-12-15"
+    "viewCount": 9045024,
+    "viewsCheckedAt": "2026-12-21"
   },
   {
     "title": "とこしずめ",
@@ -260,8 +260,8 @@ const SONGS = [
     "singers": [
       "星界"
     ],
-    "viewCount": 2118660,
-    "viewsCheckedAt": "2026-12-15"
+    "viewCount": 2122208,
+    "viewsCheckedAt": "2026-12-21"
   },
   {
     "title": "シンクタンク",
@@ -270,8 +270,8 @@ const SONGS = [
     "singers": [
       "里命"
     ],
-    "viewCount": 3020586,
-    "viewsCheckedAt": "2026-12-15"
+    "viewCount": 3026252,
+    "viewsCheckedAt": "2026-12-21"
   },
   {
     "title": "フロートプレイ",
@@ -280,8 +280,8 @@ const SONGS = [
     "singers": [
       "歌爱雪"
     ],
-    "viewCount": 7554950,
-    "viewsCheckedAt": "2026-12-15",
+    "viewCount": 7575401,
+    "viewsCheckedAt": "2026-12-21",
     "mobileFeatured": true
   },
   {
@@ -291,8 +291,8 @@ const SONGS = [
     "singers": [
       "音街鳗"
     ],
-    "viewCount": 2722796,
-    "viewsCheckedAt": "2026-12-15"
+    "viewCount": 2729747,
+    "viewsCheckedAt": "2026-12-21"
   },
   {
     "title": "リレイアウター",
@@ -301,8 +301,8 @@ const SONGS = [
     "singers": [
       "歌爱雪"
     ],
-    "viewCount": 12444442,
-    "viewsCheckedAt": "2026-12-15",
+    "viewCount": 12476760,
+    "viewsCheckedAt": "2026-12-21",
     "mobileFeatured": true
   },
   {
@@ -312,8 +312,8 @@ const SONGS = [
     "singers": [
       "初音未来"
     ],
-    "viewCount": 9013260,
-    "viewsCheckedAt": "2026-12-15"
+    "viewCount": 9030820,
+    "viewsCheckedAt": "2026-12-21"
   },
   {
     "title": "余裕欲",
@@ -323,8 +323,8 @@ const SONGS = [
       "nagiβ",
       "カゼヒキβ"
     ],
-    "viewCount": 3619763,
-    "viewsCheckedAt": "2026-12-15"
+    "viewCount": 3632150,
+    "viewsCheckedAt": "2026-12-21"
   },
   {
     "title": "私は雨",
@@ -333,8 +333,8 @@ const SONGS = [
     "singers": [
       "歌爱雪"
     ],
-    "viewCount": 9625664,
-    "viewsCheckedAt": "2026-12-15"
+    "viewCount": 9656281,
+    "viewsCheckedAt": "2026-12-21"
   },
   {
     "title": "アイペース",
@@ -343,8 +343,8 @@ const SONGS = [
     "singers": [
       "歌爱雪"
     ],
-    "viewCount": 1479004,
-    "viewsCheckedAt": "2026-12-15"
+    "viewCount": 1484564,
+    "viewsCheckedAt": "2026-12-21"
   },
   {
     "title": "超深淵帯",
@@ -353,8 +353,8 @@ const SONGS = [
     "singers": [
       "歌爱雪"
     ],
-    "viewCount": 2621975,
-    "viewsCheckedAt": "2026-12-15"
+    "viewCount": 2634577,
+    "viewsCheckedAt": "2026-12-21"
   },
   {
     "title": "春難色",
@@ -364,8 +364,8 @@ const SONGS = [
       "彩澄しゅお",
       "彩澄りりせ"
     ],
-    "viewCount": 1315929,
-    "viewsCheckedAt": "2026-12-15"
+    "viewCount": 1323026,
+    "viewsCheckedAt": "2026-12-21"
   },
   {
     "title": "ユレール",
@@ -374,8 +374,8 @@ const SONGS = [
     "singers": [
       "弦卷真纪"
     ],
-    "viewCount": 1378519,
-    "viewsCheckedAt": "2026-12-15",
+    "viewCount": 1390701,
+    "viewsCheckedAt": "2026-12-21",
     "mobileFeatured": true
   },
   {
@@ -385,8 +385,8 @@ const SONGS = [
     "singers": [
       "歌爱雪"
     ],
-    "viewCount": 2912452,
-    "viewsCheckedAt": "2026-12-15"
+    "viewCount": 2936890,
+    "viewsCheckedAt": "2026-12-21"
   },
   {
     "title": "たびのまえ、たびのあと (tabitabi Remix)",
@@ -395,48 +395,48 @@ const SONGS = [
     "singers": [
       "初音未来"
     ],
-    "viewCount": 1175367,
-    "viewsCheckedAt": "2026-12-15"
+    "viewCount": 1180637,
+    "viewsCheckedAt": "2026-12-21"
   },
   {
     "title": "あいたい星人 (大気圏外 Remix)",
     "youtube": "https://youtu.be/io5HEdBNqWk",
     "album": "SINGLES",
     "singers": [],
-    "viewCount": 52243,
-    "viewsCheckedAt": "2026-12-15"
+    "viewCount": 52792,
+    "viewsCheckedAt": "2026-12-21"
   },
   {
     "title": "僕のサイノウ (稲葉曇 Cover)",
     "youtube": "https://youtu.be/v03uVgQZOOM",
     "album": "SINGLES",
     "singers": [],
-    "viewCount": 62600,
-    "viewsCheckedAt": "2026-12-15"
+    "viewCount": 63181,
+    "viewsCheckedAt": "2026-12-21"
   },
   {
     "title": "かにだいすき",
     "youtube": "https://youtu.be/KK9nXYdmkiM",
     "album": "SINGLES",
     "singers": [],
-    "viewCount": 33034,
-    "viewsCheckedAt": "2026-12-15"
+    "viewCount": 33276,
+    "viewsCheckedAt": "2026-12-21"
   },
   {
     "title": "もち",
     "youtube": "https://youtu.be/QpKaP3oGBXE",
     "album": "SINGLES",
     "singers": [],
-    "viewCount": 37772,
-    "viewsCheckedAt": "2026-12-15"
+    "viewCount": 38030,
+    "viewsCheckedAt": "2026-12-21"
   },
   {
     "title": "ダンスロボットダンス (MVアレンジメドレー)",
     "youtube": "https://youtu.be/Vb-z6AR-2F0",
     "album": "SINGLES",
     "singers": [],
-    "viewCount": 15924886,
-    "viewsCheckedAt": "2026-12-15"
+    "viewCount": 15945593,
+    "viewsCheckedAt": "2026-12-21"
   },
   {
     "title": "おはようオーパーツ (稲葉曇 Cover)",
@@ -446,8 +446,8 @@ const SONGS = [
       "稲葉曇",
       "歌爱雪"
     ],
-    "viewCount": 204010,
-    "viewsCheckedAt": "2026-12-15"
+    "viewCount": 205424,
+    "viewsCheckedAt": "2026-12-21"
   },
   {
     "title": "失敗作少女 (稲葉曇 Remix)",
@@ -456,16 +456,16 @@ const SONGS = [
     "singers": [
       "歌爱雪"
     ],
-    "viewCount": 185442,
-    "viewsCheckedAt": "2026-12-15"
+    "viewCount": 185784,
+    "viewsCheckedAt": "2026-12-21"
   },
   {
     "title": "篝火 (feat. 稲葉曇)",
     "youtube": "https://youtu.be/2A46CwhV4aE",
     "album": "SINGLES",
     "singers": [],
-    "viewCount": 255210,
-    "viewsCheckedAt": "2026-12-15"
+    "viewCount": 256407,
+    "viewsCheckedAt": "2026-12-21"
   },
   {
     "title": "ラストリヴ",
@@ -474,8 +474,8 @@ const SONGS = [
     "singers": [
       "宮下遊"
     ],
-    "viewCount": 541245,
-    "viewsCheckedAt": "2026-12-15"
+    "viewCount": 542154,
+    "viewsCheckedAt": "2026-12-21"
   },
   {
     "title": "忘れん坊の猫かぶり",
@@ -484,8 +484,8 @@ const SONGS = [
     "singers": [
       "镜音铃"
     ],
-    "viewCount": 77881,
-    "viewsCheckedAt": "2026-12-15"
+    "viewCount": 78369,
+    "viewsCheckedAt": "2026-12-21"
   },
   {
     "title": "ロールレスウエポン (稲葉曇×Neru)",
@@ -495,8 +495,8 @@ const SONGS = [
       "歌爱雪",
       "镜音连"
     ],
-    "viewCount": 1886125,
-    "viewsCheckedAt": "2026-12-15"
+    "viewCount": 1890322,
+    "viewsCheckedAt": "2026-12-21"
   },
   {
     "title": "ノンユース (Original Version)",
@@ -505,8 +505,8 @@ const SONGS = [
     "singers": [
       "歌爱雪"
     ],
-    "viewCount": 101282,
-    "viewsCheckedAt": "2026-12-15"
+    "viewCount": 101561,
+    "viewsCheckedAt": "2026-12-21"
   },
   {
     "title": "紗痲 (稲葉曇 Cover)",
@@ -515,8 +515,8 @@ const SONGS = [
     "singers": [
       "歌爱雪"
     ],
-    "viewCount": 515295,
-    "viewsCheckedAt": "2026-12-15"
+    "viewCount": 516771,
+    "viewsCheckedAt": "2026-12-21"
   },
   {
     "title": "遷移一区画",
@@ -525,8 +525,8 @@ const SONGS = [
     "singers": [
       "歌爱雪"
     ],
-    "viewCount": 247792,
-    "viewsCheckedAt": "2026-12-15",
+    "viewCount": 249109,
+    "viewsCheckedAt": "2026-12-21",
     "other": true
   },
   {
@@ -536,8 +536,8 @@ const SONGS = [
     "singers": [
       "初音未来"
     ],
-    "viewCount": 61051,
-    "viewsCheckedAt": "2026-12-15",
+    "viewCount": 61254,
+    "viewsCheckedAt": "2026-12-21",
     "other": true
   },
   {
@@ -547,8 +547,8 @@ const SONGS = [
     "singers": [
       "星尘Infinity"
     ],
-    "viewCount": 20709,
-    "viewsCheckedAt": "2026-12-15",
+    "viewCount": 20974,
+    "viewsCheckedAt": "2026-12-21",
     "other": true
   }
 ];
