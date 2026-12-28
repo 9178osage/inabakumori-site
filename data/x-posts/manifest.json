@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "count": 6125,
+  "count": 6127,
   "coverage": [
     {
       "creator": "inabakumori",
@@ -15,14 +15,14 @@
       "scannedRanges": [
         {
           "from": "2015-12-16T07:54:05.000Z",
-          "to": "2026-12-15T13:36:50.960Z",
+          "to": "2026-12-28T13:33:20.000Z",
           "status": "scanned"
         }
       ],
-      "count": 2580,
+      "count": 2581,
       "oldestAt": "2015-12-16T07:54:05.000Z",
-      "newestAt": "2026-12-15T04:25:14.000Z",
-      "lastCollectedAt": "2026-12-15T13:36:50.960Z"
+      "newestAt": "2026-12-19T04:25:49.000Z",
+      "lastCollectedAt": "2026-12-28T13:33:20.000Z"
     },
     {
       "creator": "nknk",
@@ -37,46 +37,46 @@
       "scannedRanges": [
         {
           "from": "2017-07-08T04:57:47.000Z",
-          "to": "2026-12-15T13:36:50.960Z",
+          "to": "2026-12-28T13:33:20.000Z",
           "status": "scanned"
         }
       ],
-      "count": 3545,
+      "count": 3546,
       "oldestAt": "2017-07-08T04:57:47.000Z",
-      "newestAt": "2026-12-15T06:20:59.000Z",
-      "lastCollectedAt": "2026-12-15T13:36:50.960Z"
+      "newestAt": "2026-12-19T04:23:19.000Z",
+      "lastCollectedAt": "2026-12-28T13:33:20.000Z"
     }
   ],
   "shards": [
     {
-      "file": "posts-08243044128da436337bf03caccc095fb944f6fa89af8168c9c770f4dc06405b.json",
+      "file": "posts-e24a02c42e755510d8fb419b7cac92ef2cdf37fcb3ade03807a08eff14961338.json",
       "count": 204,
-      "sha256": "08243044128da436337bf03caccc095fb944f6fa89af8168c9c770f4dc06405b"
+      "sha256": "e24a02c42e755510d8fb419b7cac92ef2cdf37fcb3ade03807a08eff14961338"
     },
     {
-      "file": "posts-7f4c15e7120d8229374d81de06b92739fd23265839bc1f64f1486d1575815fbe.json",
+      "file": "posts-69de0b0698bd9d45a00a727ad7c96a67a385d09c026eba08df9d8c993faef14d.json",
       "count": 208,
-      "sha256": "7f4c15e7120d8229374d81de06b92739fd23265839bc1f64f1486d1575815fbe"
+      "sha256": "69de0b0698bd9d45a00a727ad7c96a67a385d09c026eba08df9d8c993faef14d"
     },
     {
-      "file": "posts-deab799da2b2a17446bea44aab0625fcfb69a9ffb223ca8ec10fae4b3a91d3ae.json",
-      "count": 224,
-      "sha256": "deab799da2b2a17446bea44aab0625fcfb69a9ffb223ca8ec10fae4b3a91d3ae"
-    },
-    {
-      "file": "posts-3a5f325ba31901bc042fad0d17d248596b889d8a8858727aa44a331acfe3b805.json",
-      "count": 216,
-      "sha256": "3a5f325ba31901bc042fad0d17d248596b889d8a8858727aa44a331acfe3b805"
-    },
-    {
-      "file": "posts-26ee231920942a620879937d03c696bc793788008b19898a5fa3834324c01a86.json",
+      "file": "posts-63bd49e001e768e8a18c7f23dc6fff1be10519c80725f497586d3af872756cd0.json",
       "count": 225,
-      "sha256": "26ee231920942a620879937d03c696bc793788008b19898a5fa3834324c01a86"
+      "sha256": "63bd49e001e768e8a18c7f23dc6fff1be10519c80725f497586d3af872756cd0"
     },
     {
-      "file": "posts-fbe3b7c87a224fe60a4f7a5fa95e6dc3f899c2f728842130c5834a9293fe14d5.json",
-      "count": 227,
-      "sha256": "fbe3b7c87a224fe60a4f7a5fa95e6dc3f899c2f728842130c5834a9293fe14d5"
+      "file": "posts-88e9513010d5b8bce7b127db247d86ce216c9d1c2692cbfcfda4279b937167ea.json",
+      "count": 216,
+      "sha256": "88e9513010d5b8bce7b127db247d86ce216c9d1c2692cbfcfda4279b937167ea"
+    },
+    {
+      "file": "posts-24d9dc75ce92223a43005149a5dbb4697d0d83c701835cf149378ba93acd1afd.json",
+      "count": 225,
+      "sha256": "24d9dc75ce92223a43005149a5dbb4697d0d83c701835cf149378ba93acd1afd"
+    },
+    {
+      "file": "posts-16aca9eb32ebdde44717080676dce9ad35afa0541d0b52c026f62753657dde62.json",
+      "count": 228,
+      "sha256": "16aca9eb32ebdde44717080676dce9ad35afa0541d0b52c026f62753657dde62"
     },
     {
       "file": "posts-4e4122fd33a5a6dd0d4395fa697393f68988931938497b368e11ea12f0ea0f7c.json",

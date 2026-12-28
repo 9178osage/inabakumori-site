@@ -2,6 +2,39 @@
   "version": 1,
   "items": [
     {
+      "creator": "inabakumori",
+      "handle": "inabakumori",
+      "id": "1609411361465065473",
+      "url": "https://x.com/inabakumori/status/1609411361465065473",
+      "text": "あけましておめでとうございます\n今年もよろしくお願いします🥱",
+      "translated": false,
+      "publishedAt": "2023-01-01T04:49:04.000Z",
+      "collectedAt": "2026-10-18T18:36:00.000Z",
+      "hasVideo": false,
+      "links": [],
+      "media": [],
+      "relatedUrls": []
+    },
+    {
+      "creator": "nknk",
+      "handle": "NKNK_NGRMS",
+      "id": "1609205859309047810",
+      "url": "https://x.com/NKNK_NGRMS/status/1609205859309047810",
+      "text": "2🐰23",
+      "translated": false,
+      "publishedAt": "2022-12-31T15:12:29.000Z",
+      "collectedAt": "2026-10-18T18:36:00.000Z",
+      "hasVideo": false,
+      "links": [],
+      "media": [
+        {
+          "alt": "",
+          "url": "https://pbs.twimg.com/media/FlUMMmjXwAMD_WB.jpg"
+        }
+      ],
+      "relatedUrls": []
+    },
+    {
       "creator": "nknk",
       "handle": "NKNK_NGRMS",
       "id": "1609057700926873601",
@@ -3464,29 +3497,6 @@
       "collectedAt": "2026-10-18T18:36:00.000Z",
       "hasVideo": false,
       "links": [],
-      "media": [],
-      "relatedUrls": []
-    },
-    {
-      "creator": "inabakumori",
-      "handle": "inabakumori",
-      "id": "1504336924802428928",
-      "url": "https://x.com/inabakumori/status/1504336924802428928",
-      "text": "歌声・映像・楽曲で別々の個性が互いを尊重し合いながら新しい世界観が生まれるところを味わえました\n作品が持つ雰囲気をより濃いものにできる楽曲になっていたらうれしいです\n\n宮下遊さん4thアルバム「見つけた扉は」\n■ Listen　\nhttps://\nlnk.to/mitsuketa_tobi\nrawa\n…\n■ アルバム情報　\nhttps://\nyuu-miyashita.com",
-      "translated": false,
-      "publishedAt": "2022-03-17T06:00:46.000Z",
-      "collectedAt": "2026-10-18T18:13:00.197Z",
-      "hasVideo": false,
-      "links": [
-        {
-          "label": "https://\nlnk.to/mitsuketa_tobi\nrawa\n…",
-          "url": "https://t.co/kVpTs7idEg"
-        },
-        {
-          "label": "https://\nyuu-miyashita.com",
-          "url": "https://t.co/Z01vmZcLjF"
-        }
-      ],
       "media": [],
       "relatedUrls": []
     }
