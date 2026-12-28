@@ -1,7 +1,10 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import { DatabaseSync, backup } from "node:sqlite";
-import { mkdir, open, chmod, rm } from "node:fs/promises";
+import { createReadStream } from "node:fs";
+import { mkdir, mkdtemp, open, chmod, rm } from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
+import readline from "node:readline";
 import { Worker } from "node:worker_threads";
 import { resolveDatabasePath } from "./services.mjs";
 import { postgresTransportProblem } from "./transport-security.mjs";
@@ -395,40 +398,61 @@ export async function createPostgresDatabase(pool) {
       assertRoot();
       const client = await pool.connect();
       let releaseError;
-      const pages = [];
+      let spoolDir;
+      let spool;
       let highWater;
       try {
-        await client.query("BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY");
-        let lastId = 0;
-        for (let after = 0; ;) {
-          const page = postgresRows(await client.query(SELECT_SNAPSHOT_PAGE, [after, SNAPSHOT_PAGE_SIZE]));
-          pages.push(page);
-          if (page.length) lastId = page.at(-1).id;
-          if (page.length < SNAPSHOT_PAGE_SIZE) break;
-          const last = page.at(-1).id;
-          if (!(last > after)) throw new Error("Snapshot paging did not advance");
-          after = last;
+        spoolDir = await mkdtemp(path.join(os.tmpdir(), "station-pg-spool-"));
+        const spoolPath = path.join(spoolDir, "pages.ndjson");
+        spool = await open(spoolPath, "wx", 0o600);
+        try {
+          await client.query("BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY");
+          let lastId = 0;
+          for (let after = 0; ;) {
+            const page = postgresRows(await client.query(SELECT_SNAPSHOT_PAGE, [after, SNAPSHOT_PAGE_SIZE]));
+            if (page.length) {
+              await spool.write(`${JSON.stringify(page)}\n`);
+              lastId = page.at(-1).id;
+            }
+            if (page.length < SNAPSHOT_PAGE_SIZE) break;
+            const last = page.at(-1).id;
+            if (!(last > after)) throw new Error("Snapshot paging did not advance");
+            after = last;
+          }
+          const sequence = postgresRows(await client.query("SELECT pg_sequence_last_value(pg_get_serial_sequence('comments', 'id')::regclass) AS high_water"))[0];
+          highWater = Math.max(lastId, safeInteger(sequence?.high_water ?? 0));
+          await client.query("COMMIT");
+        } catch (error) {
+          releaseError = await rollbackForRelease(client);
+          throw error;
+        } finally { client.release(releaseError); }
+        await spool.close();
+        spool = undefined;
+        // Local serialization no longer owns a database transaction or client.
+        // Stream pages from the private temp spool to the worker so full row sets
+        // are neither cloned via workerData nor accumulated in main-thread arrays.
+        await reserveSnapshot(destination);
+        const writer = startSnapshotWriter(destination);
+        const lines = readline.createInterface({ input: createReadStream(spoolPath, { encoding: "utf8" }), crlfDelay: Infinity });
+        try {
+          for await (const line of lines) {
+            if (!line) continue;
+            const page = JSON.parse(line);
+            await writer.send(page);
+          }
+          lines.close();
+          await writer.finish(highWater);
+          await chmod(destination, 0o600);
+          return destination;
+        } catch (error) {
+          lines.close();
+          await writer.abort();
+          await rm(destination, { force: true });
+          throw error;
         }
-        const sequence = postgresRows(await client.query("SELECT pg_sequence_last_value(pg_get_serial_sequence('comments', 'id')::regclass) AS high_water"))[0];
-        highWater = Math.max(lastId, safeInteger(sequence?.high_water ?? 0));
-        await client.query("COMMIT");
-      } catch (error) {
-        releaseError = await rollbackForRelease(client);
-        throw error;
-      } finally { client.release(releaseError); }
-      // Local serialization no longer owns a database transaction or client.
-      // Stream pages to the worker so it never receives the full row set via workerData.
-      await reserveSnapshot(destination);
-      const writer = startSnapshotWriter(destination);
-      try {
-        for (const page of pages) await writer.send(page);
-        await writer.finish(highWater);
-        await chmod(destination, 0o600);
-        return destination;
-      } catch (error) {
-        await writer.abort();
-        await rm(destination, { force: true });
-        throw error;
+      } finally {
+        await spool?.close().catch(() => {});
+        if (spoolDir) await rm(spoolDir, { recursive: true, force: true }).catch(() => {});
       }
     },
     async close() { assertRoot(); await pool.end(); }

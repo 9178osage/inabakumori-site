@@ -379,5 +379,8 @@ test("PostgreSQL snapshots page by ID inside one REPEATABLE READ transaction and
       assert.equal(copy.prepare("PRAGMA quick_check").get().quick_check, "ok");
     } finally { copy.close(); }
     assert.match(await readFile(path.join(__dirname, "../../backend/database.mjs"), "utf8"), /new Worker\(SNAPSHOT_WORKER, \{ eval: true/u);
+    assert.doesNotMatch(await readFile(path.join(__dirname, "../../backend/database.mjs"), "utf8"), /const pages = \[\]/u, "snapshots must spool pages instead of holding all pages in memory");
+    const spoolLeftovers = (await require("node:fs/promises").readdir(tmpdir())).filter(name => name.startsWith("station-pg-spool-"));
+    assert.equal(spoolLeftovers.length, 0, "snapshot spool temp directory should be cleaned up");
   } finally { await db.close(); await rm(directory, { recursive: true, force: true }); }
 });

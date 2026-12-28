@@ -11,6 +11,8 @@ import { normalizeRequestPath } from "./services.mjs";
 
 const BACKUP_PATH = "/api/admin/backup";
 const MIN_BACKUP_TOKEN_LENGTH = 32;
+const REMOTE_BACKUP_LIMIT_BYTES = 64 * 1024 * 1024;
+const BACKUP_SIZE_WARN_BYTES = 48 * 1024 * 1024;
 
 export function backupTokenFrom(env) {
   const token = String(env.BACKUP_TOKEN ?? "").trim();
@@ -37,7 +39,7 @@ export function backupFilename(now = new Date()) {
   return `comments-${now.toISOString().slice(0, 10).replaceAll("-", "")}.db`;
 }
 
-export function registerBackupEndpoint(app, { databasePath, snapshot = destination => backupDatabase(databasePath, destination), token, limiter, log = console, clientIp = req => req.ip, onBackgroundTask = () => {} }) {
+export function registerBackupEndpoint(app, { databasePath, snapshot = destination => backupDatabase(databasePath, destination), token, limiter, log = console, clientIp = req => req.ip, onBackgroundTask = () => {}, warnBytes = BACKUP_SIZE_WARN_BYTES }) {
   const disabled = (req, res, next) => token ? next() : res.status(404).json({ error: "请求的地址不存在，请刷新页面后重试", code: "NOT_FOUND" });
   app.get(BACKUP_PATH, disabled, limiter, async (req, res, next) => {
     res.setHeader("Cache-Control", "no-store");
@@ -64,6 +66,9 @@ export function registerBackupEndpoint(app, { databasePath, snapshot = destinati
       const file = path.join(directory, "snapshot.db");
       await snapshot(file);
       const { size } = await stat(file);
+      if (size >= warnBytes) {
+        log.warn("Backup snapshot approaching remote download limit", { requestId: req.requestId, size, warnBytes, limitBytes: REMOTE_BACKUP_LIMIT_BYTES });
+      }
       res.status(200);
       // Private backup clients can retain runtime evidence beyond short log retention.
       res.setHeader("X-Backend-Node-Version", process.version);

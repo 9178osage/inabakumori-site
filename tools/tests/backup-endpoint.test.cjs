@@ -303,3 +303,16 @@ test("the background completion hook covers streaming and temp-directory removal
   }
 });
 
+test("logs a capacity warning when the backup snapshot reaches the warning threshold", async () => {
+  const s = await serveBackup({ warnBytes: 1024 * 1024 });
+  try {
+    const res = await fetch(`http://127.0.0.1:${s.port}/api/admin/backup`, { headers: { Authorization: `Bearer ${ABORT_TOKEN}` } });
+    assert.equal(res.status, 200);
+    await res.arrayBuffer();
+    await Promise.all(s.completions);
+    const warning = s.logs.find(entry => entry[0] === "warn" && entry[1] === "Backup snapshot approaching remote download limit");
+    assert.ok(warning);
+    assert.ok(warning[2].size >= 1024 * 1024);
+  } finally { await s.close(); fs.rmSync(s.dir, { recursive: true, force: true }); }
+});
+

@@ -208,11 +208,25 @@
   // New posts shift older ones to later pages. The build publishes the last post ID of every page
   // per view; X IDs grow with publication time, so a post's current page follows from its ID.
   let pageLookup = null;
+  function validPageLookup(lookup) {
+    return Boolean(lookup && lookup.ordered === true && lookup.views && typeof lookup.views === "object" && !Array.isArray(lookup.views));
+  }
   function loadPageLookup() {
     if (!pageLookup) {
       const version = document.querySelector('meta[name="x-posts-version"]')?.getAttribute("content") || "";
-      pageLookup = Promise.resolve().then(() => window.fetch(`x-posts-pages.json?v=${encodeURIComponent(version)}`, { credentials: "same-origin" }))
-        .then(response => response.ok ? response.json() : null).catch(() => null);
+      const request = Promise.resolve()
+        .then(() => window.fetch(`x-posts-pages.json?v=${encodeURIComponent(version)}`, { credentials: "same-origin" }))
+        .then(response => response.ok ? response.json() : null)
+        .then(data => {
+          if (validPageLookup(data)) return data;
+          if (pageLookup === request) pageLookup = null;
+          return null;
+        })
+        .catch(() => {
+          if (pageLookup === request) pageLookup = null;
+          return null;
+        });
+      pageLookup = request;
     }
     return pageLookup;
   }
@@ -228,7 +242,8 @@
     return null;
   }
   async function locatePost(view, id) {
-    return pageForPost(await loadPageLookup(), view, id);
+    const lookup = await loadPageLookup();
+    return { loaded: Boolean(lookup), page: pageForPost(lookup, view, id) };
   }
   function initReadingPosition(storage, currentLanguage) {
     const feed = document.querySelector(".x-posts-archive .x-posts-feed");
@@ -259,12 +274,31 @@
       }
     }
     if (newest) writeRecord(storage, SEEN_KEY, record);
+    let locateSeq = 0;
+    let locateNotice = null;
+    const clearLocateNotice = () => { locateNotice?.remove(); locateNotice = null; };
+    const showLocateFailure = () => {
+      clearLocateNotice();
+      locateNotice = tri("p", "x-posts-coverage-note x-locate-notice", {
+        zh: "暂时无法加载分页索引，请检查网络后重新定位。",
+        en: "Could not load the page index right now. Check your connection and try again.",
+        ja: "ページ索引を読み込めませんでした。接続を確認してもう一度お試しください。"
+      });
+      locateNotice.setAttribute("role", "status");
+      feed.before(locateNotice);
+    };
     const scrollToPost = () => {
+      const seq = ++locateSeq;
+      clearLocateNotice();
       const id = /^#x-post-(\d{1,30})$/u.exec(window.location?.hash || "")?.[1];
       const target = id && articles.find(article => article.dataset.xPostId === id);
       if (!target) {
         // An older link or saved position: follow the post to the page it is on now.
-        if (id) locatePost(viewOf(page), id).then(name => { if (name && name !== page) window.location.replace(`${name}#x-post-${id}`); });
+        if (id) locatePost(viewOf(page), id).then(result => {
+          if (seq !== locateSeq || window.location?.hash !== `#x-post-${id}`) return;
+          if (result.page && result.page !== page) window.location.replace(`${result.page}#x-post-${id}`);
+          else if (!result.loaded) showLocateFailure();
+        });
         return false;
       }
       target.scrollIntoView({ block: "start" });
@@ -286,7 +320,7 @@
       box.setAttribute("role", "note");
       const link = tri("a", "", { zh: `继续上次阅读 →（${label.zh}）`, en: `Continue where you left off → (${label.en})`, ja: `前回の続きから読む →（${label.ja}）` });
       link.href = `${saved.page}#x-post-${saved.id}`;
-      locatePost(viewOf(saved.page), saved.id).then(name => {
+      locatePost(viewOf(saved.page), saved.id).then(({ page: name }) => {
         if (!name || name === saved.page) return;
         const moved = pageLabel(name);
         link.href = `${name}#x-post-${saved.id}`;
@@ -317,7 +351,7 @@
     window.addEventListener("hashchange", scrollToPost);
     scrollToPost();
   }
-  window.xArchiveReading = Object.freeze({ nextSeenState, compareMarks, validMark, pageLabel, readRecord, pageForPost });
+  window.xArchiveReading = Object.freeze({ nextSeenState, compareMarks, validMark, pageLabel, readRecord, pageForPost, initReadingPosition });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initializeUpdates, { once: true });
   else initializeUpdates();
 })();

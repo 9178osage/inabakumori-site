@@ -42,3 +42,12 @@ test("root and backend cross-spawn stay on 7.1.0 or later", () => {
     for (const [name, entry] of copies) assert.ok(atLeast(entry.version, "7.1.0"), `${lockfile} ${name} ${entry.version} is below 7.1.0`);
   }
 });
+
+test("backend axios and semver stay at or above patched releases", () => {
+  const packages = json("backend/package-lock.json").packages;
+  for (const [pkg, floor] of [["axios", "1.23.0"], ["semver", "7.8.6"]]) {
+    const copies = Object.entries(packages).filter(([name]) => name.endsWith(`node_modules/${pkg}`));
+    assert.ok(copies.length > 0, `backend/package-lock.json should contain ${pkg}`);
+    for (const [name, entry] of copies) assert.ok(atLeast(entry.version, floor), `backend/package-lock.json ${name} ${entry.version} is below ${floor}`);
+  }
+});

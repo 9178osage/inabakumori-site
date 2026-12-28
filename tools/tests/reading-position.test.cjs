@@ -75,7 +75,7 @@ test("a saved or linked post is found on its current page after new posts shift 
   assert.equal(pageForPost({ ...lookup, views: { all: ["<x>"] } }, "all", "950"), null);
   // Arrival only counts when the saved post is really on this page, and a miss follows the post.
   assert.match(source, /const savedHere = savedValid && articles\.some\(article => article\.dataset\.xPostId === saved\.id\);/u);
-  assert.match(source, /locatePost\(viewOf\(page\), id\)\.then\(name => \{ if \(name && name !== page\) window\.location\.replace/u);
+  assert.match(source, /locatePost\(viewOf\(page\), id\)\.then\(result => \{[\s\S]*if \(seq !== locateSeq \|\| window\.location\?\.hash !== `#x-post-\$\{id\}`\) return;/u);
 });
 
 test("the published page lookup matches the real archive ordering (audit #08)", async () => {
@@ -89,4 +89,125 @@ test("the published page lookup matches the real archive ordering (audit #08)", 
   for (const index of [0, 29, 30, 31, posts.length - 1]) {
     assert.equal(pageForPost(lookup, "all", posts[index].id), index < 30 ? "updates.html" : `updates-page-${Math.floor(index / 30) + 1}.html`);
   }
+});
+
+function locateHarness({ hash = "", localIds = [], fetchImpl }) {
+  const listeners = new Map();
+  const replaced = [];
+  const beforeNodes = [];
+  const createNode = tag => ({
+    tag,
+    dataset: {},
+    attributes: {},
+    className: "",
+    textContent: "",
+    removed: false,
+    setAttribute(key, value) { this.attributes[key] = value; },
+    remove() {
+      this.removed = true;
+      const index = beforeNodes.indexOf(this);
+      if (index >= 0) beforeNodes.splice(index, 1);
+    },
+    append() {}
+  });
+  const articles = localIds.map(id => ({
+    dataset: { xPostId: id },
+    scrolled: 0,
+    focused: 0,
+    scrollIntoView() { this.scrolled++; },
+    setAttribute() {},
+    focus() { this.focused++; },
+    getBoundingClientRect() { return { bottom: 200 }; },
+    querySelector() { return null; }
+  }));
+  const feed = {
+    querySelectorAll: () => articles,
+    before: node => { beforeNodes.push(node); },
+    getBoundingClientRect: () => ({ top: 200 })
+  };
+  const window = {
+    location: { pathname: "/updates.html", hash, replace: url => { replaced.push(url); } },
+    fetch: fetchImpl,
+    addEventListener(type, fn) { listeners.set(type, fn); },
+    setTimeout() { return 1; }
+  };
+  const document = {
+    readyState: "loading",
+    addEventListener() {},
+    createElement: createNode,
+    querySelector(selector) {
+      if (selector === ".x-posts-archive .x-posts-feed") return feed;
+      if (selector === 'meta[name="x-posts-version"]') return { getAttribute: () => "vtest" };
+      return null;
+    }
+  };
+  vm.runInContext(source, vm.createContext({ window, document }));
+  window.xArchiveReading.initReadingPosition({ getItem: () => null, setItem() {} }, () => "zh");
+  return {
+    window,
+    articles,
+    replaced,
+    beforeNodes,
+    triggerHash(nextHash) {
+      window.location.hash = nextHash;
+      listeners.get("hashchange")?.();
+    }
+  };
+}
+
+const flush = () => new Promise(resolve => setTimeout(resolve, 0));
+
+test("slow post lookup does not redirect after the user moves to another post (audit P2-03)", async () => {
+  let resolveFetch;
+  const harness = locateHarness({
+    hash: "#x-post-500",
+    localIds: ["900"],
+    fetchImpl: () => new Promise(resolve => { resolveFetch = resolve; })
+  });
+  await Promise.resolve();
+  // While the slow lookup is in flight, the visitor selects an in-page post.
+  harness.triggerHash("#x-post-900");
+  assert.equal(harness.articles[0].scrolled, 1);
+  resolveFetch({ ok: true, async json() { return { ordered: true, views: { all: ["900", "700", "500"] } }; } });
+  await flush();
+  await flush();
+  assert.deepEqual(harness.replaced, []);
+
+  // When the visitor stays on the moved post hash, redirection proceeds.
+  harness.triggerHash("#x-post-500");
+  await flush();
+  assert.deepEqual(harness.replaced, ["updates-page-3.html#x-post-500"]);
+});
+
+test("failed page index fetch can recover on a later locate attempt (audit P2-04)", async () => {
+  let calls = 0;
+  let shouldFail = true;
+  const harness = locateHarness({
+    hash: "#x-post-500",
+    localIds: ["900"],
+    fetchImpl: async () => {
+      calls++;
+      if (shouldFail) throw new Error("offline");
+      return { ok: true, async json() { return { ordered: true, views: { all: ["900", "700", "500"] } }; } };
+    }
+  });
+  await flush();
+  await flush();
+  assert.equal(calls, 1);
+  assert.deepEqual(harness.replaced, []);
+  assert.equal(harness.beforeNodes.length, 1);
+  assert.match(harness.beforeNodes[0].className, /x-locate-notice/u);
+
+  shouldFail = false;
+  harness.triggerHash("#x-post-500");
+  await flush();
+  await flush();
+  assert.equal(calls, 2);
+  assert.equal(harness.beforeNodes.length, 0);
+  assert.deepEqual(harness.replaced, ["updates-page-3.html#x-post-500"]);
+
+  harness.triggerHash("#x-post-700");
+  await flush();
+  assert.equal(calls, 2, "a valid lookup stays cached");
+  assert.deepEqual(harness.replaced, ["updates-page-3.html#x-post-500", "updates-page-2.html#x-post-700"]);
 });
