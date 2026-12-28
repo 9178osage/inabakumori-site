@@ -371,3 +371,11 @@ test("history rewrite map translates original run head_sha values to rewritten c
   assert.throws(() => parseHistoryRewrites({ commits: { abc: since } }), /entry/u);
   assert.throws(() => parseHistoryRewrites({ commits: {}, extra: 1 }), /Invalid/u);
 });
+
+test("maintainer handbook cites the active changelog baseline from changelog-coverage.json (audit P3-07)", () => {
+  const coverage = JSON.parse(fs.readFileSync(path.join(__dirname, "../changelog-coverage.json"), "utf8"));
+  const manual = fs.readFileSync(path.join(__dirname, "../../docs/MAINTAINER.md"), "utf8");
+  assert.ok(manual.includes(coverage.since), "docs/MAINTAINER.md must name the active coverage baseline commit");
+  assert.ok(manual.includes("tools/changelog-coverage.json"), "docs/MAINTAINER.md must point to the canonical config");
+  assert.ok(manual.includes("tools/changelog-history-rewrites.json"));
+});

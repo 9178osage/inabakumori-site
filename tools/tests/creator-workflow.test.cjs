@@ -148,3 +148,31 @@ test("creator commit step refuses snapshots outside the refresh tool's output", 
     });
   }
 });
+
+test("creator commit step refuses when remote main advanced concurrently after validation (audit P3-05)", t => {
+  const box = sandbox(t);
+  const concurrent = path.join(box.dir, "concurrent");
+  git(box.dir, "clone", "-b", "main", box.remote, concurrent);
+  fs.writeFileSync(path.join(concurrent, "docs/CHANGELOG.md"), "concurrent push\nprevious record\n");
+  git(concurrent, "add", "docs/CHANGELOG.md");
+  git(concurrent, "commit", "-m", "concurrent main update");
+  git(concurrent, "push", "origin", "HEAD:refs/heads/main");
+  const movedHead = git(concurrent, "rev-parse", "HEAD");
+  box.writeSnapshot();
+  const result = box.run();
+  assert.notEqual(result.status, 0);
+  assert.match(result.stdout + result.stderr, /main changed during validation/u);
+  assert.equal(git(box.repo, "rev-parse", "HEAD"), box.base);
+  assert.equal(git(box.dir, "--git-dir", box.remote, "rev-parse", "refs/heads/main"), movedHead);
+  assert.equal(fs.readFileSync(box.output, "utf8"), "");
+});
+
+test("creator workflow aborts and reports distinct categories for script errors vs persistent outages (audit P3-06)", () => {
+  assert.match(refresh, /failure-kind:\s*\$\{\{\s*steps\.sources\.outputs\.failure_kind\s*\}\}/u);
+  assert.match(refresh, /name:\s*Abort on refresh script failure/u);
+  assert.match(refresh, /steps\.sources\.outcome == 'failure' && steps\.sources\.outputs\.failure_kind != 'source_outage'/u);
+  const report = workflow.slice(workflow.indexOf("  report:\n"));
+  assert.match(report, /FAILURE_KIND:\s*\$\{\{\s*needs\.refresh\.outputs\.failure-kind\s*\}\}/u);
+  assert.match(report, /\$FAILURE_KIND" = "source_outage"/u);
+  assert.match(report, /instead of assuming an official source outage/u);
+});

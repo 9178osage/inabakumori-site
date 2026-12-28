@@ -20,6 +20,7 @@ jobs:
       contents: read
       actions: read
     outputs:
+      failure-kind: ${{ steps.sources.outputs.failure_kind }}
       source-outcome: ${{ steps.sources.outcome }}
       snapshot: ${{ steps.snapshot.outputs.hash }}
       validated_sha: ${{ steps.validated_head.outputs.sha }}
@@ -54,6 +55,13 @@ jobs:
         # shorter outages are reported as ::warning:: annotations by the script.
         continue-on-error: true
         run: node tools/refresh-creator-updates.mjs
+      - name: Abort on refresh script failure
+        if: steps.sources.outcome == 'failure' && steps.sources.outputs.failure_kind != 'source_outage'
+        env:
+          FAILURE_KIND: ${{ steps.sources.outputs.failure_kind }}
+        run: |
+          echo "::error::Creator updates refresh failed due to a script, data, or I/O error (${FAILURE_KIND:-script_error}), not a >48h official source outage."
+          exit 1
       - run: npm test
       - run: npm run check
       - run: npm run test:integration
@@ -107,6 +115,11 @@ jobs:
           fi
           # Refuse to overwrite work pushed while the read-only refresh job ran.
           test "$(git rev-parse HEAD)" = "$VALIDATED_HEAD"
+          REMOTE_MAIN=$(git ls-remote origin refs/heads/main | awk 'NR==1 { print $1 }')
+          if [ "$REMOTE_MAIN" != "$VALIDATED_HEAD" ]; then
+            echo "::error::main changed during validation; rerun this workflow on the latest main."
+            exit 1
+          fi
           # The snapshot came from a job that ran dependency code. Without running any code from it,
           # accept only a canonical creator snapshot with official links and this commit's record row.
           fail() { echo "::error::$1"; exit 1; }
@@ -248,6 +261,12 @@ jobs:
     timeout-minutes: 5
     permissions: {}
     steps:
-      - run: |
-          echo "::error::An official source has not been read successfully for over 48 hours. Previous entries were retained; see source status on the updates page."
+      - env:
+          FAILURE_KIND: ${{ needs.refresh.outputs.failure-kind }}
+        run: |
+          if [ "$FAILURE_KIND" = "source_outage" ]; then
+            echo "::error::An official source has not been read successfully for over 48 hours. Previous entries were retained; see source status on the updates page."
+          else
+            echo "::error::Creator updates refresh failed before completing source checks (failure kind: ${FAILURE_KIND:-script_error}); inspect the refresh job logs instead of assuming an official source outage."
+          fi
           exit 1

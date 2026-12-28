@@ -111,6 +111,10 @@ test("static preview sends security headers and HTML 404 pages", async () => {
     assert.match(missing.body, /404/);
     assert.match(missing.headers["content-security-policy"], /style-src 'sha256-[A-Za-z0-9+/=]+'/);
     assert.doesNotMatch(missing.headers["content-security-policy"], /style-src 'self'/);
+    const direct404 = await request("/404.html");
+    assert.equal(direct404.status, 200);
+    assert.match(direct404.headers["content-type"], /text\/html/);
+    assert.equal(direct404.headers["content-security-policy"], missing.headers["content-security-policy"]);
   } finally {
     await new Promise(resolve => server.close(resolve));
   }

@@ -23,6 +23,7 @@ export function publicPath(url) {
   if (/^fonts\/[\w-]+\.(woff2|css|txt)$/iu.test(pathname)) return pathname;
   return null;
 }
+const NOT_FOUND_CSP = "default-src 'none'; style-src 'sha256-9Rr8oqIlDUa/k+FLpG4BGN++Hp1OJ17r1HJDjIq4FP0='; base-uri 'none'; form-action 'none'; object-src 'none'";
 const SECURITY_HEADERS = {
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "no-referrer",
@@ -50,6 +51,7 @@ export function createStaticServer(directory = root) {
     if (file) {
       try {
         const data = await readPublicFile(file);
+        if (file === "404.html") res.setHeader("Content-Security-Policy", NOT_FOUND_CSP);
         res.writeHead(200, { "Content-Type": mime[path.extname(file).toLowerCase()] || "application/octet-stream" });
         return res.end(req.method === "HEAD" ? undefined : data);
       } catch { /* Return a neutral 404; never a directory listing or filesystem path. */ }
@@ -57,7 +59,7 @@ export function createStaticServer(directory = root) {
     try {
       const data = await readPublicFile("404.html");
       // Match 404.html's own style-src hash so the inline sheet is not blocked (audit P2-11).
-      res.setHeader("Content-Security-Policy", "default-src 'none'; style-src 'sha256-9Rr8oqIlDUa/k+FLpG4BGN++Hp1OJ17r1HJDjIq4FP0='; base-uri 'none'; form-action 'none'; object-src 'none'");
+      res.setHeader("Content-Security-Policy", NOT_FOUND_CSP);
       res.writeHead(404, { "Content-Type": "text/html; charset=utf-8" });
       return res.end(req.method === "HEAD" ? undefined : data);
     } catch {

@@ -4,7 +4,7 @@ import vm from "node:vm";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { loopbackCspSources } from "./net-guards.mjs";
-import { readXPostsArchive } from "./x-posts-data.mjs";
+import { readXPostsArchive, findUnreferencedXPostShards } from "./x-posts-data.mjs";
 import { readXTranslations } from "./x-translations.mjs";
 import { newestSongRelease } from "./calendar-song.mjs";
 import { songPageName, validateSongRedirects } from "./song-archive.mjs";
@@ -137,10 +137,15 @@ assert.match(comicsHtml, /href="index\.html#artwork"/u, "The comics reader must 
 const comicNumbers = [...comicsHtml.matchAll(/<section class="comic-strip" id="comic-([0-9]+)"/gu)].map(match => match[1]);
 const comicIndex = [...comicsHtml.matchAll(/href="#comic-([0-9]+)"/gu)].map(match => match[1]);
 const comicImages = [...comicsHtml.matchAll(/<img src="images\/optimized\/nknk-comics\/([0-9]+)\.webp"/gu)].map(match => match[1]);
+const comicPictureImages = [...comicsHtml.matchAll(/<img data-comic-src="images\/optimized\/nknk-comics\/([0-9]+)\.webp"/gu)].map(match => match[1]);
 const englishComics = [...comicsHtml.matchAll(/<source data-comic-english media="not all" srcset="images\/nknk-comics-en\/([0-9]+)\.webp" width="[1-9][0-9]*" height="[1-9][0-9]*"/gu)].map(match => match[1]);
 assert.ok(comicNumbers.length > 0 && new Set(comicNumbers).size === comicNumbers.length, "The comics reader needs distinct comic IDs");
 assert.deepEqual(comicIndex, comicNumbers, "The comics index must link to each strip in order");
 assert.deepEqual(comicImages, comicNumbers, "Each strip must have its pre-rendered image");
+assert.deepEqual(comicPictureImages, comicNumbers, "Each comic strip picture must defer Japanese img src until language is resolved");
+for (const [pictureMarkup] of comicsHtml.matchAll(/<picture\b[^>]*>[\s\S]*?<\/picture>/gu)) {
+  assert.doesNotMatch(pictureMarkup, /(?:^|[\s<])src=/u, "Comic <picture> must not ship a static img src that preloads Japanese before English is selected");
+}
 assert.deepEqual(englishComics, comicNumbers, "Each strip must have an English image for the English reader");
 assert.deepEqual(englishComicFiles.sort(), [...comicNumbers].sort(), "Published English comic images must match the reader");
 for (const value of htmlReferences(comicsHtml)) {
@@ -164,6 +169,8 @@ const worksCount = creatorUpdates.items.length;
 assert.equal([...updatesHtml.matchAll(/class="update-item"/gu)].length, worksCount, "The archive must contain the full works snapshot");
 const visibleArticles = className => [...html.matchAll(/<article\b([^>]*)>/gu)].filter(([, attributes]) => attributes.includes(`class="${className}"`) && !/(?:^|\s)hidden(?:\s|=|$)/u.test(attributes));
 const xArchive = await readXPostsArchive(path.resolve(root, ".."));
+const unreferencedShards = await findUnreferencedXPostShards(path.resolve(root, ".."));
+assert.deepEqual(unreferencedShards, [], `Unreferenced X post shard(s) in data/x-posts: ${unreferencedShards.join(", ")}`);
 const xVersion = createHash("sha256").update(JSON.stringify(xArchive)).digest("hex");
 const posts = [...xArchive.items].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || (BigInt(a.id) > BigInt(b.id) ? -1 : BigInt(a.id) < BigInt(b.id) ? 1 : 0));
 const postIds = content => [...content.matchAll(/data-x-post-id="([0-9]+)"/gu)].map(match => match[1]);
@@ -260,7 +267,10 @@ assert.equal(sitemapLocations.length, new Set(sitemapLocations).size, "Sitemap m
 assert.ok(sitemapLocations.includes(""), "Sitemap must list the homepage");
 assert.ok(sitemapLocations.includes("nknk-comics.html"), "Sitemap must list the NKNK comics reader");
 for (const name of expectedPages) assert.ok(sitemapLocations.includes(name), `Sitemap must list archive page: ${name}`);
-const generatedPages = new Set(["songs.html", ...vm.runInContext("SONGS", songContext).map(songPageName)]);
+const allSongs = vm.runInContext("SONGS", songContext);
+const generatedSongPages = allSongs.map(songPageName);
+assert.equal(new Set(generatedSongPages).size, allSongs.length, "Duplicate video ID in js/songs.js would overwrite a song page");
+const generatedPages = new Set(["songs.html", ...generatedSongPages]);
 const staticPages = new Set(["", "index.html", "nknk-comics.html"]);
 for (const name of sitemapLocations) assert.ok(staticPages.has(name) || expectedPages.has(name) || generatedPages.has(name), `Sitemap lists an unknown page: ${name}`);
 // Translations: every pre-rendered post with a gist carries exactly one zh/en line (ja shows none).
@@ -294,9 +304,12 @@ for (const value of htmlReferences(calendarHtml)) {
 // every local reference present; the removed post search must not come back.
 const archiveCsp = updatesHtml.match(/<meta http-equiv="Content-Security-Policy" content="([^"]*)"/)?.[1];
 // Retired song addresses (changed video links) stay published as redirect pages.
-const songRedirects = validateSongRedirects(JSON.parse(await readFile(path.resolve(root, "../data/song-redirects.json"), "utf8")), vm.runInContext("SONGS", songContext));
+const songRedirects = validateSongRedirects(JSON.parse(await readFile(path.resolve(root, "../data/song-redirects.json"), "utf8")), allSongs);
 const redirectPages = new Set(Object.keys(songRedirects).map(id => `song-${id}.html`));
-assert.deepEqual(new Set((await readdir(root)).filter(name => SONG_PAGE.test(name) || name === "songs.html")), new Set([...generatedPages, ...redirectPages]), "Song archive pages must match js/songs.js and data/song-redirects.json");
+const actualSongFiles = await readdir(root);
+const actualSongPages = actualSongFiles.filter(name => SONG_PAGE.test(name));
+assert.deepEqual(new Set(actualSongFiles.filter(name => SONG_PAGE.test(name) || name === "songs.html")), new Set([...generatedPages, ...redirectPages]), "Song archive pages must match js/songs.js and data/song-redirects.json");
+assert.equal(actualSongPages.length, allSongs.length + redirectPages.size, "Built song page count must equal songs plus retired redirects");
 for (const name of [...generatedPages, ...redirectPages]) {
   // The sitemap lists each song once, at the address that stays; a redirect page is never listed.
   assert.equal(sitemapLocations.includes(name), generatedPages.has(name), generatedPages.has(name) ? `Sitemap must list ${name}` : `Sitemap must not list the redirect page ${name}`);
@@ -320,15 +333,21 @@ for (const [from, to] of Object.entries(songRedirects)) {
   assert.ok(pageHtml.includes(`<a href="${target}"`), `${name} must link to ${target}`);
 }
 assert.ok(!(await readdir(root)).some(name => name === "search.html" || name === "search-index"), "Post search page and index must not be published");
-assert.ok(bytes < 12 * 1024 * 1024, `Public build (excluding archive pages and English comics) exceeds 12 MiB: ${bytes}`);
+const PUBLIC_BUDGET = 12 * 1024 * 1024;
 const ARCHIVE_BUDGET = 20 * 1024 * 1024;
+const ENGLISH_COMICS_BUDGET = 8 * 1024 * 1024;
+assert.ok(bytes < PUBLIC_BUDGET, `Public build (excluding archive pages and English comics) exceeds 12 MiB: ${bytes}`);
 assert.ok(archiveBytes < ARCHIVE_BUDGET, `Archive pages exceed 20 MiB: ${archiveBytes}`);
-assert.ok(englishComicBytes < 8 * 1024 * 1024, `English comic images exceed 8 MiB: ${englishComicBytes}`);
-// Early warning at 80% so the budget is revisited before a weekly refresh fails the build.
-if (archiveBytes >= ARCHIVE_BUDGET * 0.8) {
-  const message = `Archive pages use ${(archiveBytes / ARCHIVE_BUDGET * 100).toFixed(1)}% of the 20 MiB budget (${(archiveBytes / 1024 / 1024).toFixed(2)} MiB); plan a reduction or a budget review.`;
-  console.warn(process.env.GITHUB_ACTIONS ? `::warning title=Archive page budget::${message}` : `Warning: ${message}`);
+assert.ok(englishComicBytes < ENGLISH_COMICS_BUDGET, `English comic images exceed 8 MiB: ${englishComicBytes}`);
+function warnBudget(used, limit, annotationPrefix, label, mib) {
+  const remainingKiB = ((limit - used) / 1024).toFixed(1);
+  const message = `${label} use ${(used / limit * 100).toFixed(1)}% of the ${mib} MiB budget (${(used / 1024 / 1024).toFixed(2)} MiB, ${remainingKiB} KiB remaining); plan a reduction or a budget review.`;
+  console.warn(process.env.GITHUB_ACTIONS ? `${annotationPrefix}${message}` : `Warning: ${message}`);
 }
+// Early warning at 80% so each asset group is revisited before a refresh or release fails the build.
+if (bytes >= PUBLIC_BUDGET * 0.8) warnBudget(bytes, PUBLIC_BUDGET, "::warning title=Public asset budget::", "Public assets", 12);
+if (archiveBytes >= ARCHIVE_BUDGET * 0.8) warnBudget(archiveBytes, ARCHIVE_BUDGET, "::warning title=Archive page budget::", "Archive pages", 20);
+if (englishComicBytes >= ENGLISH_COMICS_BUDGET * 0.8) warnBudget(englishComicBytes, ENGLISH_COMICS_BUDGET, "::warning title=English comics budget::", "English comic images", 8);
 
 // Every published HTML page gets the same case-insensitive inline-script / event-handler
 // and duplicate-id checks, including nknk-comics.html and 404.html (audit P2-15).

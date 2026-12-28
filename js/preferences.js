@@ -37,6 +37,7 @@ if (window.top !== window.self) {
   const resolved = ["light", "dark"].includes(theme)
     ? theme : window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   document.documentElement.dataset.theme = resolved;
+  document.documentElement.dataset.js = "1";
   const themeColors = typeof document.querySelectorAll === "function" ? document.querySelectorAll('meta[name="theme-color"]') : [];
   themeColors.forEach(meta => meta.setAttribute("content", resolved === "dark" ? "#171b1f" : "#c4c4c0"));
 })();

@@ -159,4 +159,8 @@ test("archive build warns before reaching its page budget", () => {
   const check = read("tools/check-build.mjs");
   assert.match(check, /archiveBytes >= ARCHIVE_BUDGET \* 0\.8/u);
   assert.match(check, /::warning title=Archive page budget::/u);
+  assert.match(check, /bytes >= PUBLIC_BUDGET \* 0\.8/u);
+  assert.match(check, /::warning title=Public asset budget::/u);
+  assert.match(check, /englishComicBytes >= ENGLISH_COMICS_BUDGET \* 0\.8/u);
+  assert.match(check, /::warning title=English comics budget::/u);
 });

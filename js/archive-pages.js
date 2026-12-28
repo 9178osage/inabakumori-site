@@ -21,7 +21,8 @@
     const comics = Array.from(document.querySelectorAll("source[data-comic-english]"), source => {
       const image = source.nextElementSibling;
       const fullImage = source.closest(".comic-strip").querySelector("[data-comic-full]");
-      return { source, image, fullImage, originalAlt: image.alt };
+      const originalSrc = image.getAttribute("src") || image.dataset?.comicSrc || "";
+      return { source, image, fullImage, originalAlt: image.alt, originalSrc };
     });
 
     function applyTheme() {
@@ -57,11 +58,12 @@
         if (formatted && element.textContent !== formatted) element.textContent = formatted;
       });
       const english = language === "en";
-      for (const { source, image, fullImage, originalAlt } of comics) {
+      for (const { source, image, fullImage, originalAlt, originalSrc } of comics) {
         source.media = english ? "all" : "not all";
+        if (!image.getAttribute("src") && originalSrc) image.setAttribute("src", originalSrc);
         image.lang = english ? "en" : "ja";
         image.alt = english ? image.dataset.altEn : originalAlt;
-        fullImage.href = english ? source.srcset : image.getAttribute("src");
+        fullImage.href = english ? source.srcset : originalSrc;
       }
       if (langButton) {
         langButton.textContent = { zh: "English", en: "日本語", ja: "中文" }[language];

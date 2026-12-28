@@ -394,3 +394,22 @@ test("song redirects refuse entries that could shadow a page, chain, loop or nam
     ["a prototype key", JSON.parse(`{"version":1,"redirects":{"__proto__":"${first}"}}`)]
   ]) assert.throws(() => validateSongRedirects(value, list), undefined, name);
 });
+
+test("renderArchivePages refuses duplicate song video IDs immediately instead of overwriting silently (audit P3-09)", async () => {
+  const { renderArchivePages } = await import("../render-archive-pages.mjs");
+  const duplicateSongs = [
+    { title: "First song", youtube: "https://youtu.be/UnIhRpIT7nc", singers: [], album: "SINGLES" },
+    { title: "Conflicting song", youtube: "https://www.youtube.com/watch?v=UnIhRpIT7nc", singers: [], album: "SINGLES" }
+  ];
+  assert.throws(
+    () => renderArchivePages({
+      songs: duplicateSongs,
+      xPosts: { version: 1, coverage: [], items: [] },
+      xTranslations: new Map(),
+      xPostsRenderer: { posts: () => [], renderPost: () => "" },
+      songDetailsSource: { version: 1, songs: {} },
+      updatesHtml: fs.readFileSync(path.join(repo, "updates.html"), "utf8")
+    }),
+    /Duplicate song archive page song-UnIhRpIT7nc\.html.*First song.*Conflicting song/u
+  );
+});

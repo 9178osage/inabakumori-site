@@ -269,6 +269,20 @@ async function readArchive(root) {
   return result;
 }
 
+export async function findUnreferencedXPostShards(root) {
+  let names;
+  try { names = await readdir(assertRepoPath(root, DIRECTORY, { mustExist: true })); }
+  catch (error) { if (error.code === "ENOENT") return []; throw error; }
+  const shards = names.filter(name => SHARD_NAME.test(name)).sort();
+  if (!shards.length) return [];
+  let raw;
+  try { raw = await readRegular(root, MANIFEST, X_POSTS_SHARD_BYTES); }
+  catch (error) { if (error.code === "ENOENT") return shards; throw error; }
+  const manifest = record(JSON.parse(raw), "X archive manifest");
+  const referenced = new Set(array(manifest.shards, "X archive shards", 2000).map(entry => record(entry, "X archive shard").file));
+  return shards.filter(name => !referenced.has(name));
+}
+
 export async function readXPostsArchive(root) {
   try {
     assertRepoPath(root, LOCK, { mustExist: true });

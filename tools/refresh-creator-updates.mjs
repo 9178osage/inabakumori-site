@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Public creator metadata only. A failed source keeps its last successful snapshot.
-import { readFile, mkdir, open, rename, rm } from "node:fs/promises";
+import { readFile, mkdir, open, rename, rm, appendFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { randomUUID } from "node:crypto";
 import { assertRepoPath } from "./safe-fs.mjs";
@@ -394,6 +394,11 @@ export function snapshotNeedsWrite(previous, next, { now = new Date().toISOStrin
   });
 }
 
+async function recordFailureKind(kind) {
+  if (!process.env.GITHUB_OUTPUT) return;
+  await appendFile(process.env.GITHUB_OUTPUT, `failure_kind=${kind}\n`, "utf8").catch(() => {});
+}
+
 async function main() {
   const snapshot = assertRepoPath(ROOT, "data/creator-updates.json");
   let previous, source = null;
@@ -410,8 +415,17 @@ async function main() {
     if (persistent.has(error)) console.error(`::error::${error.source}: ${error.message} (no successful check for over 48 hours)`);
     else console.log(`::warning::${error.source}: ${error.message} (last successful check is recent; retrying next run)`);
   }
-  if (persistent.size) process.exitCode = 1;
+  if (persistent.size) {
+    await recordFailureKind("source_outage");
+    process.exitCode = 1;
+  } else {
+    await recordFailureKind("none");
+  }
 }
 if (import.meta.main) {
-  main().catch(error => { console.error(error.message); process.exitCode = 1; });
+  main().catch(async error => {
+    console.error(`::error::Creator updates refresh script failed: ${error.message}`);
+    await recordFailureKind("script_error");
+    process.exitCode = 1;
+  });
 }

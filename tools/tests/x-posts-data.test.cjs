@@ -185,3 +185,16 @@ test("scan ranges merge overlapping and touching windows; completed scans trim i
   const merged = mergeXPostsArchives(first, scan([post()], coverage([r("2026-02-01", "2026-05-01")]))).archive;
   assert.deepEqual(merged.coverage[0].scannedRanges, [r("2026-01-01", "2026-05-01")]);
 });
+
+test("read-only shard check reports unreferenced X shards without modifying files (audit P3-08)", async t => {
+  const { findUnreferencedXPostShards, importXPostsScan } = await load();
+  assert.deepEqual(await findUnreferencedXPostShards(path.resolve(__dirname, "../..")), []);
+  const root = await sandbox(t);
+  assert.deepEqual(await findUnreferencedXPostShards(root), []);
+  await importXPostsScan(root, scan());
+  const orphanName = `posts-${"a".repeat(64)}.json`;
+  const orphanPath = path.join(root, "data/x-posts", orphanName);
+  await fs.writeFile(orphanPath, '{"version":1,"items":[]}\n');
+  assert.deepEqual(await findUnreferencedXPostShards(root), [orphanName]);
+  assert.equal(await fs.readFile(orphanPath, "utf8"), '{"version":1,"items":[]}\n', "check must remain strictly read-only");
+});

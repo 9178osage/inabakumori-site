@@ -23,6 +23,7 @@ export function renderArchivePages({ songs, xPosts, xTranslations, xPostsRendere
   const details = validateSongDetails(songDetailsSource, songs);
   const redirectSources = validateSongRedirects(songRedirectsSource, songs);
   const files = new Map();
+  const seenSongs = new Map();
   const linked = linkPosts(songs, xPostsRenderer.posts(), details);
   const checkedCount = Object.keys(details).length;
   files.set("songs.html", archivePageShell({ csp, name: "songs.html",
@@ -32,9 +33,16 @@ export function renderArchivePages({ songs, xPosts, xTranslations, xPostsRendere
   songs.forEach((song, position) => {
     const id = youtubeId(song.youtube);
     const name = songPageName(song);
+    if (files.has(name) || seenSongs.has(name)) {
+      throw new Error(`Duplicate song archive page ${name}: "${seenSongs.get(name) ?? name}" conflicts with "${song.title}"`);
+    }
+    seenSongs.set(name, song.title);
     files.set(name, archivePageShell({ csp, name, ...songMeta(song),
       body: renderSongPage(song, position, { details: details[id], linked: linked.get(id), renderPost: xPostsRenderer.renderPost, contactAddress }) }));
   });
+  if (seenSongs.size !== songs.length) {
+    throw new Error(`Expected ${songs.length} generated song pages, got ${seenSongs.size}`);
+  }
   // Kept apart from `files`: these pages stay out of the sitemap, which lists only the real page.
   const redirects = new Map();
   for (const [from, to] of Object.entries(redirectSources)) {

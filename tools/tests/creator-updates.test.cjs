@@ -342,3 +342,45 @@ test("a prolonged source outage still refreshes lastAttemptAt after the heartbea
   const stillFailed = await refreshCreatorUpdates(failed.data, { now: later, sleep: async () => {}, fetchImpl: async url => url.includes("camp-fire.jp") ? response("down", 403) : fakeFetch(url) });
   assert.equal(snapshotNeedsWrite(failed.data, stillFailed.data, { now: later }), true);
 });
+
+test("refresh CLI writes structured failure_kind for script errors vs persistent source outages (audit P3-06)", async () => {
+  const directory = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), "creator-updates-kind-")));
+  try {
+    await fs.mkdir(path.join(directory, "tools"));
+    await fs.mkdir(path.join(directory, "data"));
+    for (const file of ["refresh-creator-updates.mjs", "safe-fs.mjs", "text-guards.mjs", "calendar-song.mjs", "youtube-id.mjs"]) {
+      await fs.copyFile(path.join(__dirname, "..", file), path.join(directory, "tools", file));
+    }
+    const outputFile = path.join(directory, "github-output.txt");
+    await fs.writeFile(path.join(directory, "data/creator-updates.json"), "{broken json");
+    const scriptErr = spawnSync(process.execPath, [path.join(directory, "tools/refresh-creator-updates.mjs")], {
+      cwd: directory, env: { ...process.env, GITHUB_OUTPUT: outputFile }, encoding: "utf8", timeout: 3000
+    });
+    assert.equal(scriptErr.status, 1);
+    assert.match(await fs.readFile(outputFile, "utf8"), /^failure_kind=script_error$/mu);
+
+    await fs.mkdir(path.join(directory, "js"));
+    await fs.writeFile(path.join(directory, "js/songs.js"), "const SONGS = [];\n");
+    await fs.writeFile(outputFile, "");
+    await fs.writeFile(path.join(directory, "data/creator-updates.json"), JSON.stringify({
+      version: 1,
+      sources: [{ id: "youtube", creator: "inabakumori", label: "YouTube", url: "https://www.youtube.com/@inabakumori", status: "ok", checkedAt: "2020-01-01T00:00:00.000Z" }],
+      items: [youtubeItem()]
+    }));
+    await fs.writeFile(path.join(directory, "mock.mjs"), `
+const origSetTimeout = globalThis.setTimeout;
+globalThis.setTimeout = (fn, _ms, ...args) => origSetTimeout(fn, 0, ...args);
+globalThis.fetch = async url => {
+  if (url.includes("camp-fire.jp")) return new Response(${JSON.stringify(campfire())});
+  if (url.endsWith("/profile/all")) return new Response(${JSON.stringify(profile())});
+  if (url.includes("/illust/")) return new Response(${JSON.stringify(work())});
+  return new Response("unavailable", { status: 403 });
+};
+`);
+    const outage = spawnSync(process.execPath, ["--import", path.join(directory, "mock.mjs"), path.join(directory, "tools/refresh-creator-updates.mjs")], {
+      cwd: directory, env: { ...process.env, GITHUB_OUTPUT: outputFile }, encoding: "utf8", timeout: 5000
+    });
+    assert.equal(outage.status, 1, outage.stderr);
+    assert.match(await fs.readFile(outputFile, "utf8"), /^failure_kind=source_outage$/mu);
+  } finally { await fs.rm(directory, { recursive: true, force: true }); }
+});

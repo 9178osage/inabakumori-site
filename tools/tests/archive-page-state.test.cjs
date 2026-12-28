@@ -441,3 +441,37 @@ for (const source of ["js/archive-pages.js", "js/calendar.js"]) {
     assert.equal(app.writes(), before);
   });
 }
+
+test("NKNK English comics set source media before assigning deferred img src and keep no-JS fallback (audit P3-02)", () => {
+  const original = "images/optimized/nknk-comics/01.webp";
+  const english = "images/nknk-comics-en/01.webp";
+  const originalAlt = "ぬくぬくにぎりめしの漫画 (01)";
+  const altEn = "NKNK comic 01, English translation";
+  const ops = [];
+  const attrs = {};
+  const image = {
+    alt: originalAlt,
+    dataset: { altEn, comicSrc: original },
+    getAttribute: name => (name in attrs ? attrs[name] : null),
+    setAttribute(name, value) { attrs[name] = value; ops.push([name, value]); }
+  };
+  const link = {};
+  let mediaValue = "not all";
+  const translation = {
+    nextElementSibling: image,
+    srcset: english,
+    closest: () => ({ querySelector: () => link }),
+    get media() { return mediaValue; },
+    set media(value) { mediaValue = value; ops.push(["media", value]); }
+  };
+  const { languageButton, root } = page("js/archive-pages.js", read("nknk-comics.html"), { comics: [translation], language: "en" });
+  const mediaIndex = ops.findIndex(([k, v]) => k === "media" && v === "all");
+  const srcIndex = ops.findIndex(([k]) => k === "src");
+  assert.ok(mediaIndex >= 0 && srcIndex > mediaIndex, `expected media=all before src assignment, got ${JSON.stringify(ops)}`);
+  assert.deepEqual([root.lang, mediaValue, attrs.src, image.lang, image.alt, link.href], ["en", "all", original, "en", altEn, english]);
+  languageButton.listeners.click();
+  assert.deepEqual([root.lang, mediaValue, image.lang, image.alt, link.href], ["ja", "not all", "ja", originalAlt, original]);
+  assert.match(read("tools/build-site.mjs"), /<img data-comic-src="\$\{image\}"[\s\S]*?<\/picture><noscript><img src="\$\{image\}"/u);
+  assert.match(read("js/preferences.js"), /document\.documentElement\.dataset\.js = "1";/u);
+  assert.match(read("nknk-comics.css"), /html:not\(\[data-js\]\) \.comic-strip picture \{\s*display: none;\s*\}/u);
+});
