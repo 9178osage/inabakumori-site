@@ -3,7 +3,33 @@ let currentLanguage = pageLanguages.includes((window.siteStorage || localStorage
 function pageText(zh, en) {
   return window.siteText?.(zh, en, currentLanguage) ?? (currentLanguage === "zh" ? zh : en);
 }
+function parseRetryAfterSeconds(value) {
+  const text = String(value ?? "").trim();
+  if (!text) return null;
+  if (/^\d+$/.test(text)) return Math.min(3600, Math.max(1, Number(text)));
+  const date = Date.parse(text);
+  if (Number.isFinite(date)) return Math.min(3600, Math.max(1, Math.ceil((date - Date.now()) / 1000)));
+  return null;
+}
+function maintenanceErrorMessage(response) {
+  const seconds = parseRetryAfterSeconds(response?.headers?.get?.("Retry-After"));
+  if (seconds === null) {
+    if (currentLanguage === "ja") return "メッセージウォールはメンテナンス中のため一時的に投稿できません。しばらくしてからもう一度お試しください。";
+    if (currentLanguage === "en") return "The message wall is under maintenance and temporarily read-only. Please try again later.";
+    return "留言墙维护中，暂时无法发布留言，请稍后再试。";
+  }
+  if (seconds >= 60) {
+    const minutes = Math.ceil(seconds / 60);
+    if (currentLanguage === "ja") return `メッセージウォールはメンテナンス中のため一時的に投稿できません。約 ${minutes} 分後にもう一度お試しください。`;
+    if (currentLanguage === "en") return `The message wall is under maintenance and temporarily read-only. Please try again in about ${minutes} ${minutes === 1 ? "minute" : "minutes"}.`;
+    return `留言墙维护中，暂时无法发布留言，请约 ${minutes} 分钟后再试。`;
+  }
+  if (currentLanguage === "ja") return `メッセージウォールはメンテナンス中のため一時的に投稿できません。約 ${seconds} 秒後にもう一度お試しください。`;
+  if (currentLanguage === "en") return `The message wall is under maintenance and temporarily read-only. Please try again in about ${seconds} ${seconds === 1 ? "second" : "seconds"}.`;
+  return `留言墙维护中，暂时无法发布留言，请约 ${seconds} 秒后再试。`;
+}
 function commentErrorMessage(data, response) {
+  if (data?.code === "COMMENTS_READ_ONLY") return maintenanceErrorMessage(response);
   const messages = {
     PROMOTIONAL_CONTENT: ["留言内容不能包含链接、邮箱、电话号码或广告联系方式", "Messages cannot contain links, email addresses, phone numbers, or promotional contact details."],
     DUPLICATE_COMMENT: ["相同内容请稍后再留言", "Please wait before posting the same message again."],
@@ -327,11 +353,7 @@ let messageRetryTimer = null;
 let messageAnnouncedRetryAt = 0;
 // Retry-After is either delta-seconds or an HTTP date; fall back to 30 s when absent or invalid.
 function retryAfterSeconds(value) {
-  const text = String(value ?? "").trim();
-  if (/^\d+$/.test(text)) return Math.min(3600, Math.max(1, Number(text)));
-  const date = Date.parse(text);
-  if (Number.isFinite(date)) return Math.min(3600, Math.max(1, Math.ceil((date - Date.now()) / 1000)));
-  return 30;
+  return parseRetryAfterSeconds(value) ?? 30;
 }
 function updateMessageLoadStatus() {
   if (messageRetryTimer !== null) clearTimeout(messageRetryTimer);

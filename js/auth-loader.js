@@ -38,6 +38,7 @@
   const resetUrl = new URL(window.location.href);
   const hashParams = resetUrl.hash.includes("token=") ? new URLSearchParams(resetUrl.hash.slice(1)) : null;
   const resetRequested = resetUrl.searchParams.get("resetPassword") === "1" || Boolean(hashParams?.get("token"));
+  let pendingReset = resetRequested;
   if (resetRequested) {
     window.siteAuthReset = { requested: true, token: hashParams?.get("token") || resetUrl.searchParams.get("token") || "",
       tenantId: hashParams?.get("tenantId") || resetUrl.searchParams.get("tenantId") || "public" };
@@ -50,7 +51,10 @@
     window.history.replaceState(window.history.state, "", resetUrl.pathname + resetUrl.search + resetUrl.hash);
   } else {
     const stored = readStoredAuthReset();
-    if (stored) window.siteAuthReset = stored;
+    if (stored) {
+      window.siteAuthReset = stored;
+      pendingReset = true;
+    }
   }
   function updateLoaderButton() {
     if (loaded) return;
@@ -115,8 +119,9 @@
   window.addEventListener("pageshow", event => {
     if (!event.persisted || loaded) return;
     if (hasLocalSession()) loadAuth().then(() => window.dispatchEvent(new Event("authchange"))).catch(() => {});
+    else if (window.siteAuthReset?.requested) loadAuth().catch(() => {});
     else updateLoaderButton();
   });
   updateLoaderButton();
-  if (hasLocalSession() || resetRequested) loadAuth().catch(() => {});
+  if (hasLocalSession() || pendingReset) loadAuth().catch(() => {});
 })();

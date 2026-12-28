@@ -834,3 +834,63 @@ test("submission never surfaces a raw Error message", async () => {
   assert.doesNotMatch(source, /console\.log\(/, "no leftover console.log in script.js");
   assert.doesNotMatch(source, /:\s*error\.message\)/, "raw error.message must not reach the UI");
 });
+
+test("maintenance mode 503 COMMENTS_READ_ONLY shows localized retry guidance across zh, en and ja (audit P3-13)", () => {
+  const { run, context } = setup();
+  context.result = { error: "留言维护中，请稍后再试", code: "COMMENTS_READ_ONLY" };
+
+  context.response = { status: 503, headers: { get: name => (name === "Retry-After" ? "300" : null) } };
+  for (const [language, expected] of Object.entries({
+    zh: "留言墙维护中，暂时无法发布留言，请约 5 分钟后再试。",
+    en: "The message wall is under maintenance and temporarily read-only. Please try again in about 5 minutes.",
+    ja: "メッセージウォールはメンテナンス中のため一時的に投稿できません。約 5 分後にもう一度お試しください。"
+  })) {
+    run(`currentLanguage=${JSON.stringify(language)}`);
+    assert.equal(run("commentErrorMessage(result, response)"), expected);
+  }
+
+  context.response = { status: 503, headers: { get: name => (name === "Retry-After" ? "45" : null) } };
+  for (const [language, expected] of Object.entries({
+    zh: "留言墙维护中，暂时无法发布留言，请约 45 秒后再试。",
+    en: "The message wall is under maintenance and temporarily read-only. Please try again in about 45 seconds.",
+    ja: "メッセージウォールはメンテナンス中のため一時的に投稿できません。約 45 秒後にもう一度お試しください。"
+  })) {
+    run(`currentLanguage=${JSON.stringify(language)}`);
+    assert.equal(run("commentErrorMessage(result, response)"), expected);
+  }
+
+  context.response = { status: 503, headers: { get: () => null } };
+  for (const [language, expected] of Object.entries({
+    zh: "留言墙维护中，暂时无法发布留言，请稍后再试。",
+    en: "The message wall is under maintenance and temporarily read-only. Please try again later.",
+    ja: "メッセージウォールはメンテナンス中のため一時的に投稿できません。しばらくしてからもう一度お試しください。"
+  })) {
+    run(`currentLanguage=${JSON.stringify(language)}`);
+    assert.equal(run("commentErrorMessage(result, response)"), expected);
+  }
+});
+
+test("addMessage during maintenance preserves draft inputs, unlocks button, and never auto-retries (audit P3-13)", async () => {
+  const { elements, context, run } = setup();
+  elements["message-name"] = { value: "rain" };
+  elements["message-input"] = { value: "keep my draft" };
+  const button = elements[".message-box button"] = { disabled: false };
+  const status = elements["message-submit-status"] = { dataset: {} };
+  let fetchCalls = 0;
+  context.fetch = async () => {
+    fetchCalls++;
+    return {
+      ok: false,
+      status: 503,
+      headers: { get: name => (name === "Retry-After" ? "300" : null) },
+      json: async () => ({ error: "留言维护中，请稍后再试", code: "COMMENTS_READ_ONLY" })
+    };
+  };
+  run('currentLanguage="zh"');
+  await run("addMessage()");
+  assert.equal(fetchCalls, 1);
+  assert.equal(status.textContent, "留言墙维护中，暂时无法发布留言，请约 5 分钟后再试。");
+  assert.equal(elements["message-name"].value, "rain");
+  assert.equal(elements["message-input"].value, "keep my draft");
+  assert.equal(button.disabled, false);
+});

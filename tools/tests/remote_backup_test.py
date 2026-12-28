@@ -47,7 +47,7 @@ class BackupTests(unittest.TestCase):
 
     def snapshot(self, corrupt_sequence=False):
         source = self.root / "synthetic.db"
-        with sqlite3.connect(str(source)) as db:
+        with contextlib.closing(sqlite3.connect(str(source))) as db, db:
             db.execute("""CREATE TABLE comments (id INTEGER PRIMARY KEY AUTOINCREMENT,
                 nickname TEXT NOT NULL, content TEXT NOT NULL, user_id TEXT,
                 is_guest INTEGER NOT NULL, created_at INTEGER NOT NULL, expires_at INTEGER)""")
@@ -77,7 +77,7 @@ class BackupTests(unittest.TestCase):
         self.assertRegex(names[0], REMOTE.BACKUP_NAME)
         saved = self.directory / names[0]
         self.assertEqual(stat.S_IMODE(saved.stat().st_mode), 0o600)
-        with sqlite3.connect(str(saved)) as db:
+        with contextlib.closing(sqlite3.connect(str(saved))) as db:
             self.assertEqual(db.execute("SELECT seq FROM sqlite_sequence WHERE name = 'comments'").fetchone(), (101,))
             self.assertEqual(db.execute("SELECT content FROM comments WHERE id = 7").fetchone(), ("private synthetic text",))
         request = opener.open.call_args[0][0]
@@ -88,7 +88,7 @@ class BackupTests(unittest.TestCase):
     def test_legacy_node_sqlite_real_integer_sequence_remains_usable(self):
         self.snapshot()
         source = self.root / "synthetic.db"
-        with sqlite3.connect(str(source)) as db:
+        with contextlib.closing(sqlite3.connect(str(source))) as db, db:
             db.execute("UPDATE sqlite_sequence SET seq = CAST(? AS REAL) WHERE name = 'comments'", (101,))
             self.assertEqual(db.execute("SELECT seq, typeof(seq) FROM sqlite_sequence WHERE name = 'comments'").fetchone(), (101.0, "real"))
         network, _ = self.network(source.read_bytes())
@@ -96,7 +96,7 @@ class BackupTests(unittest.TestCase):
             result = REMOTE.backup(str(self.config))
         self.assertEqual(result["comments"], 2)
         self.assertEqual(len(self.files()), 1)
-        with sqlite3.connect(str(self.directory / self.files()[0])) as db:
+        with contextlib.closing(sqlite3.connect(str(self.directory / self.files()[0]))) as db, db:
             db.execute("INSERT INTO comments (nickname, content, user_id, is_guest, created_at) VALUES ('test', 'next id', NULL, 1, 1700000000000)")
             self.assertEqual(db.execute("SELECT MAX(id) FROM comments").fetchone(), (102,))
 
@@ -175,7 +175,7 @@ class BackupTests(unittest.TestCase):
 
     def many(self, count):
         source = self.root / ("many-%d.db" % count)
-        with sqlite3.connect(str(source)) as db:
+        with contextlib.closing(sqlite3.connect(str(source))) as db, db:
             db.execute("""CREATE TABLE comments (id INTEGER PRIMARY KEY AUTOINCREMENT,
                 nickname TEXT NOT NULL, content TEXT NOT NULL, user_id TEXT,
                 is_guest INTEGER NOT NULL, created_at INTEGER NOT NULL, expires_at INTEGER)""")
@@ -485,7 +485,7 @@ class BackupTests(unittest.TestCase):
                           "UPDATE sqlite_sequence SET seq = 'invalid' WHERE name = 'comments'",
                           "INSERT INTO sqlite_sequence (name, seq) VALUES ('comments', 200)"]:
             source.write_bytes(valid)
-            with sqlite3.connect(str(source)) as db:
+            with contextlib.closing(sqlite3.connect(str(source))) as db, db:
                 db.execute(statement)
             network, _ = self.network(source.read_bytes())
             with network, self.assertRaises(REMOTE.BackupError):
@@ -514,6 +514,59 @@ class BackupTests(unittest.TestCase):
             with network:
                 result = REMOTE.backup(str(self.config))
             self.assertEqual(result["runtime"], expected)
+
+    def test_recovery_message_reports_configured_non_default_threshold(self):
+        self.write_config(max_drop_percent=70)
+        now = datetime.datetime.now(datetime.timezone.utc)
+        baseline = self.many(100)
+        self.named(now - datetime.timedelta(days=1), "cccccccccccccccc", baseline)
+        ancient = self.named(now - datetime.timedelta(days=900), "dddddddddddddddd", baseline)
+        code, _ = self.run_day(self.many(20))
+        self.assertEqual(code, 2)
+        code, out = self.run_day(self.many(30))
+        self.assertEqual(code, 0)
+        self.assertIn("30/100", out)
+        self.assertIn("at least 30%", out)
+        self.assertIn("70% max drop threshold", out)
+        self.assertIn("drop guard cleared", out)
+        self.assertNotIn("at least half", out)
+        self.assertFalse(ancient.exists())
+
+    def test_cleanup_errors_exit_with_code_3_and_warning(self):
+        now = datetime.datetime.now(datetime.timezone.utc)
+        expired_a = self.named(now - datetime.timedelta(days=900), "eeeeeeeeeeeeeeee")
+        expired_b = self.named(now - datetime.timedelta(days=901), "ffffffffffffffff")
+        real_unlink = os.unlink
+
+        def fail_expired_unlink(path, *args, **kwargs):
+            name = os.path.basename(str(path))
+            if name in (expired_a.name, expired_b.name):
+                raise PermissionError("simulated cleanup failure")
+            return real_unlink(path, *args, **kwargs)
+
+        network, _ = self.network(self.snapshot())
+        out, err = io.StringIO(), io.StringIO()
+        with network, mock.patch.object(REMOTE.os, "unlink", side_effect=fail_expired_unlink), \
+                contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = REMOTE.main([str(self.config)])
+        self.assertEqual(code, 3)
+        self.assertEqual(len(self.files()), 3)
+        self.assertIn("CLEANUP WARNING:", out.getvalue())
+        self.assertIn("2 expired snapshot(s)", out.getvalue())
+        self.assertIn("CLEANUP WARNING:", err.getvalue())
+        self.assertIn("2 expired snapshot(s)", err.getvalue())
+        self.assertNotIn("NEEDS REVIEW:", out.getvalue())
+        self.assertNotIn("NEEDS REVIEW:", err.getvalue())
+
+    def test_wrapper_propagates_cleanup_warning_exit_3(self):
+        line = "CLEANUP WARNING: snapshot saved, but 2 expired snapshot(s) could not be removed; check backup directory permissions. Details in backup-error.log."
+        done, home = self.wrapper(line, 3)
+        self.assertEqual(done.returncode, 3)
+        self.assertIn("Backup verified", done.stdout)
+        self.assertNotIn("CLEANUP WARNING", done.stdout)
+        self.assertIn(line, (home / "backup.log").read_text())
+        self.assertIn(line, (home / "backup-error.log").read_text())
+        self.assertFalse((home / "NEEDS-REVIEW.txt").exists())
 
 
 if __name__ == "__main__":

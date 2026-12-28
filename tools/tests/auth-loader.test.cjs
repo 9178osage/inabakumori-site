@@ -4,13 +4,13 @@ const fs = require("node:fs");
 const vm = require("node:vm");
 const loader = fs.readFileSync("js/auth-loader.js", "utf8").replace("import(", "loadBundle(");
 
-function page({ cookie = "", url = "https://osagechan.top/", defer = false, fail = false, localStorage = { getItem: () => "zh" } } = {}) {
+function page({ cookie = "", url = "https://osagechan.top/", defer = false, fail = false, localStorage = { getItem: () => "zh" }, sessionStorage } = {}) {
   const imported = [], requests = [], alerts = [], events = [], listeners = {};
   const location = new URL(url), attributes = {};
   const button = { innerText: "登录 / 注册", setAttribute(name, value) { attributes[name] = value; } };
   let finish, reject, modalCalls = 0, signedIn = true;
   const context = { URL, URLSearchParams, Promise, Event, alert: message => alerts.push(message),
-    localStorage,
+    localStorage, ...(sessionStorage ? { sessionStorage } : {}),
     document: { cookie, currentScript: { src: new URL("js/auth-loader.js?v=loader", location).href }, getElementById: () => button },
     window: { location, history: { state: { retained: true }, replaceState(state, _, next) {
       this.state = state; this.next = next;
@@ -148,4 +148,39 @@ test("public uncredentialed reads do not wait on the SDK even when a session coo
   app.finish();
   await write;
   assert.equal(app.requests.length, 2);
+});
+
+test("pending password reset auto-recovers after auth bundle load failure and refresh (audit P3-01)", async () => {
+  const backing = new Map();
+  const sessionStorage = {
+    getItem: key => (backing.has(key) ? backing.get(key) : null),
+    setItem: (key, value) => backing.set(key, String(value)),
+    removeItem: key => backing.delete(key)
+  };
+  const first = page({ url: "https://osagechan.top/?resetPassword=1&token=reset-tok&tenantId=public", fail: true, sessionStorage });
+  await settle();
+  assert.equal(first.imported.length, 1);
+  assert.equal(first.context.window.history.next, "/");
+  assert.equal(first.button.innerText, "登录加载失败，点击重试");
+  assert.equal(first.context.window.siteAuthReset.token, "reset-tok");
+
+  const reloaded = page({ url: "https://osagechan.top/", defer: true, sessionStorage });
+  assert.equal(reloaded.imported.length, 1, "refreshing with a stored pending reset must retry loadAuth");
+  assert.equal(reloaded.context.window.siteAuthReset.requested, true);
+  assert.equal(reloaded.context.window.siteAuthReset.token, "reset-tok");
+  assert.equal(reloaded.context.window.siteAuthReset.tenantId, "public");
+  reloaded.finish();
+  await settle();
+
+  sessionStorage.removeItem("inabakumori-auth-reset");
+  const afterReset = page({ url: "https://osagechan.top/", defer: true, sessionStorage });
+  assert.equal(afterReset.imported.length, 0, "once consumed, later visits must not auto-load auth.js");
+  assert.equal(afterReset.context.window.siteAuthReset, undefined);
+
+  for (const invalid of ["{not-json", JSON.stringify({ requested: false, token: "x", tenantId: "public" }), JSON.stringify({ requested: true, token: 123, tenantId: "public" })]) {
+    sessionStorage.setItem("inabakumori-auth-reset", invalid);
+    const ignored = page({ url: "https://osagechan.top/", defer: true, sessionStorage });
+    assert.equal(ignored.imported.length, 0);
+    assert.equal(ignored.context.window.siteAuthReset, undefined);
+  }
 });

@@ -374,6 +374,25 @@ def review_line(result, guard_path, config_path=None):
             " to release the guard). Details in backup-error.log.")
 
 
+def recovery_line(result):
+    baseline = result["recovered_from"]
+    current = result["comments"]
+    max_drop = result["max_drop_percent"]
+    min_percent = 100 - max_drop
+    return (
+        "Comment count recovered to %d/%d (at least %d%% of the pre-drop baseline, "
+        "within the configured %d%% max drop threshold); drop guard cleared and cleanup resumed."
+        % (current, baseline, min_percent, max_drop)
+    )
+
+
+def cleanup_warning_line(result):
+    return (
+        "CLEANUP WARNING: snapshot saved, but %d expired snapshot(s) could not be removed; "
+        "check backup directory permissions. Details in backup-error.log." % result["cleanup_errors"]
+    )
+
+
 def main(args):
     if len(args) == 2 and args[0] == "--accept-drop":
         try:
@@ -395,12 +414,17 @@ def main(args):
     public = {key: value for key, value in result.items() if key != "directory"}
     print("Backup verified: " + ", ".join(f"{key}={value}" for key, value in public.items()))
     if "recovered_from" in result:
-        print("Comment count recovered to at least half of the pre-drop baseline (%d); drop guard cleared and cleanup resumed." % result["recovered_from"])
+        print(recovery_line(result))
     if result.get("cleanup_skipped"):
         line = review_line(result, os.path.join(result["directory"], GUARD_STATE), args[0])
         print(line)
         print(line, file=sys.stderr)
         return 2
+    if result.get("cleanup_errors", 0) > 0:
+        line = cleanup_warning_line(result)
+        print(line)
+        print(line, file=sys.stderr)
+        return 3
     return 0
 
 
